@@ -62,7 +62,7 @@ async function load(){
   $('list').innerHTML='<p>Cargando cuentas…</p>';
   const s=await getDocs(query(collection(db,'users'),orderBy('createdAt','desc'),limit(500)));
   users=s.docs.map(d=>({id:d.id,...d.data(),prog:{}})); stats(); draw();
-  /* LP-SYNC */ try{ const { setDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); for(const [st,f] of [['calefon',u=>u.calefon],['caldera',u=>u.access]]){ await setDoc(doc(db,'public',st),{alumnos:users.filter(f).length},{merge:true}); } }catch(e){ console.warn('No se pudo sincronizar el total público',e); }
+  /* LP-SYNC */ try{ const { setDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); const corto=n=>{const w=String(n||'').trim().split(/\s+/);return w[0]?(w[0]+(w[1]?' '+w[1][0].toUpperCase()+'.':'')):'Un técnico';}; for(const [st,f] of [['calefon',u=>u.calefon],['caldera',u=>u.access]]){ const L=users.filter(f); const rec=L.filter(u=>u.pagadoEn&&u.pagadoEn.seconds).sort((a,b)=>b.pagadoEn.seconds-a.pagadoEn.seconds).slice(0,10).map(u=>({n:corto(u.name),c:st,t:u.pagadoEn.seconds*1000})); await setDoc(doc(db,'public',st),rec.length?{alumnos:L.length,recientes:rec}:{alumnos:L.length},{merge:true}); } }catch(e){ console.warn('No se pudo sincronizar el total público',e); }
   for(const u of users){ for(const k in P){ if(!u[P[k].field]) continue; try{const p=await getDoc(doc(db,P[k].pcol,u.id)); u.prog[k]=p.exists()?(p.data().seen||[]).length:0;}catch(e){} } }
   draw();
 }
