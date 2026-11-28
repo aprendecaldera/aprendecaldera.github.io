@@ -12,7 +12,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1100px;
 .logo{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:900}.logo img{width:28px}
 .hd .sp{flex:1}.hd small{color:var(--muted)}
 .wrap{max-width:1100px;margin:auto;padding:20px 16px 60px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:26px;font-weight:900}.stat span{color:var(--muted);font-size:13px}
 .bar-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .bar-top input{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
@@ -34,7 +34,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1100px;
 <div class="center" id="wait"><p>Cargando…</p></div>
 <div class="center" id="deny" hidden><div><h2>Acceso solo para el administrador</h2><p id="denyTxt"></p><a href="../cuenta/?next=/admin/">Ingresar con otra cuenta</a></div></div>
 <main class="wrap" id="app" hidden>
-  <div class="stats"><div class="stat"><b id="sTot">0</b><span>cuentas creadas</span></div><div class="stat"><b id="sOn">0</b><span>con algún curso activo</span></div><div class="stat"><b id="sOff">0</b><span>sin ningún curso activo</span></div></div>
+  <div class="stats"><div class="stat"><b id="sTot">0</b><span>cuentas creadas</span></div><div class="stat"><b id="sOn">0</b><span>con algún curso activo</span></div><div class="stat"><b id="sOff">0</b><span>sin ningún curso activo</span></div><div class="stat"><b id="sCal">0</b><span>alumnos de Calefón en total (incluye 24 de antes de la plataforma)</span></div><div class="stat"><b id="sCld">0</b><span>alumnos de Caldera</span></div></div>
   <div class="note">Cada cuenta sirve para las dos webs. Activa el curso que compró (Caldera o Calefón) y comparte esa carpeta de Drive con su correo: toca <b>“Compartir Drive”</b>, pega el correo como lector y envía.</div>
   <div class="bar-top" style="margin-bottom:6px"><button class="btn ghost" id="tabU" style="border-color:var(--ink)">Cuentas</button><button class="btn ghost" id="tabL">Interesados (clase gratis)</button><button class="btn ghost" id="tabV">Ventas</button><button class="btn ghost" id="tabP">Pagos sin terminar</button><button class="btn ghost" id="tabR">Reseñas</button></div>
   <!-- RESENAS-ADMIN --><div id="resBox" hidden><p class="note">Reseñas que dejan los alumnos desde el aula. Solo se muestran en la página las que apruebes.</p><div class="list" id="res"></div></div>
@@ -57,7 +57,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const fdate=t=>t&&t.toDate?t.toDate().toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'}):'—';
 const anyOn=u=>!!(u.access||u.calefon);
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200);}
-function stats(){ $('sTot').textContent=users.length; const on=users.filter(anyOn).length; $('sOn').textContent=on; $('sOff').textContent=users.length-on; }
+function stats(){ $('sTot').textContent=users.length; const on=users.filter(anyOn).length; $('sOn').textContent=on; $('sOff').textContent=users.length-on; $('sCal').textContent=users.filter(u=>u.calefon).length+24; $('sCld').textContent=users.filter(u=>u.access).length; }
 async function load(){
   $('list').innerHTML='<p>Cargando cuentas…</p>';
   const s=await getDocs(query(collection(db,'users'),orderBy('createdAt','desc'),limit(500)));
