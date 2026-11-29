@@ -5,142 +5,274 @@
 <link rel="icon" type="image/svg+xml" href="../assets/aprende-caldera-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5f6;--card:#fff;--ink:#1d1418;--muted:#6f6067;--line:#ece4e7;--brand:#e5322d;--ok:#16a34a;--soft:#fff1ef}
+:root{--bg:#f7f5f6;--card:#fff;--ink:#1d1418;--muted:#6f6067;--line:#ece4e7;--brand:#e5322d;--ok:#16a34a;--soft:#fff1ef;--cal:#c2410c;--cld:#b91c1c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
 a{color:var(--brand);font-weight:700;text-decoration:none}
-header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1100px;margin:auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:14px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hd{max-width:1100px;margin:auto;padding:0 16px;min-height:60px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:900}.logo img{width:28px}
 .hd .sp{flex:1}.hd small{color:var(--muted)}
+.seg{display:inline-flex;background:#f3eef0;border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;padding:7px 12px;font:inherit;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer}
+.seg button.sel{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs{max-width:1100px;margin:auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:11px 12px;font:inherit;font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.sel{color:var(--ink);border-bottom-color:var(--brand)}
+.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:99px;background:#f3eef0;color:var(--ink);font-size:12px;font-weight:800;text-align:center}
+.tabs .n.hot{background:var(--brand);color:#fff}
 .wrap{max-width:1100px;margin:auto;padding:20px 16px 60px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:26px;font-weight:900}.stat span{color:var(--muted);font-size:13px}
+h2{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;font:inherit;color:inherit}
+button.stat{cursor:pointer}button.stat:hover{border-color:#d9c9cf}
+.stat b{display:block;font-size:26px;font-weight:900}.stat span{color:var(--muted);font-size:13px}
+.stat.warn{border-color:#fecaca;background:#fff7f6}.stat .go{display:block;margin-top:6px;color:var(--brand);font-size:12.5px;font-weight:800}
+.grp{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 8px}
 .bar-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .bar-top input{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
-.bar-top select{padding:11px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
 .btn{border:0;border-radius:10px;padding:9px 13px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
 .on{background:var(--ok);color:#fff}.off{background:#f3eef0;color:var(--ink)}.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
 .list{display:grid;gap:10px}
 .u{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .u .nm{font-weight:800}.u .em{color:var(--muted);font-size:14px;word-break:break-all}.u .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
 .badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px}.b-on{background:#dcfce7;color:#14532d}.b-off{background:var(--soft);color:#8a1f19}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;margin:4px 6px 0 0;background:#f3eef0}
+.chip.cal{background:#fff1e6;color:var(--cal)}.chip.cld{background:#fee2e2;color:var(--cld)}
 .acts{display:grid;gap:8px;justify-items:end}.prow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.lnk{border:0;background:none;color:var(--brand);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:0 4px}
+.manage{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
+.manage .prow{justify-content:flex-start}
 .note{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
 .center{min-height:70vh;display:grid;place-items:center;text-align:center;padding:20px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none}
-@media(max-width:640px){.u{grid-template-columns:1fr}.acts{justify-items:start}.prow{justify-content:flex-start}.stats{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:9}
+.empty{color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+@media(max-width:640px){.u{grid-template-columns:1fr}.acts{justify-items:start}.prow{justify-content:flex-start}.stats{grid-template-columns:1fr 1fr}.hd{padding-top:8px;padding-bottom:8px}}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div class="hd"><a class="logo" href="../"><img src="../assets/aprende-caldera-mark.svg" alt="">Aprende Caldera</a><small>Administrador</small><span class="sp"></span><a href="../aula/">Ver aula</a><a href="#" id="out" style="color:var(--muted)">Salir</a></div></header>
+<header>
+  <div class="hd"><a class="logo" href="../"><img src="../assets/aprende-caldera-mark.svg" alt="">Aprende</a><small>Administrador</small>
+    <div class="seg" id="site" role="group" aria-label="Filtrar por curso"><button data-s="all" class="sel">Todos</button><button data-s="calefon">Calefón</button><button data-s="caldera">Caldera</button></div>
+    <span class="sp"></span><a href="../aula/">Ver aula</a><a href="#" id="out" style="color:var(--muted)">Salir</a></div>
+  <nav class="tabs" id="tabs" hidden>
+    <button data-t="res" class="sel">Resumen</button>
+    <button data-t="act">Por activar<span class="n" id="nAct">0</span></button>
+    <button data-t="alu">Alumnos<span class="n" id="nAlu">0</span></button>
+    <button data-t="ven">Ventas<span class="n" id="nVen">0</span></button>
+    <button data-t="pen">Pagos sin terminar<span class="n" id="nPen">0</span></button>
+    <button data-t="lea">Interesados<span class="n" id="nLea">0</span></button>
+    <button data-t="rev">Reseñas<span class="n" id="nRev">0</span></button>
+  </nav>
+</header>
 <div class="center" id="wait"><p>Cargando…</p></div>
 <div class="center" id="deny" hidden><div><h2>Acceso solo para el administrador</h2><p id="denyTxt"></p><a href="../cuenta/?next=/admin/">Ingresar con otra cuenta</a></div></div>
 <main class="wrap" id="app" hidden>
-  <div class="stats"><div class="stat"><b id="sTot">0</b><span>cuentas creadas</span></div><div class="stat"><b id="sOn">0</b><span>con algún curso activo</span></div><div class="stat"><b id="sOff">0</b><span>sin ningún curso activo</span></div><div class="stat"><b id="sCal">0</b><span>alumnos de Calefón en total (incluye 24 de antes de la plataforma)</span></div><div class="stat"><b id="sCld">0</b><span>alumnos de Caldera</span></div></div>
-  <div class="note">Cada cuenta sirve para las dos webs. Activa el curso que compró (Caldera o Calefón) y comparte esa carpeta de Drive con su correo: toca <b>“Compartir Drive”</b>, pega el correo como lector y envía.</div>
-  <div class="bar-top" style="margin-bottom:6px"><button class="btn ghost" id="tabU" style="border-color:var(--ink)">Cuentas</button><button class="btn ghost" id="tabL">Interesados (clase gratis)</button><button class="btn ghost" id="tabV">Ventas</button><button class="btn ghost" id="tabP">Pagos sin terminar</button><button class="btn ghost" id="tabR">Reseñas</button></div>
-  <!-- RESENAS-ADMIN --><div id="resBox" hidden><p class="note">Reseñas que dejan los alumnos desde el aula. Solo se muestran en la página las que apruebes.</p><div class="list" id="res"></div></div>
-  <div id="pendBox" hidden><p class="note">Personas que tocaron <b>Comprar</b> y llegaron a Mercado Pago, pero todavía no tienen ese curso activo. Escríbeles para ayudarlas a terminar la compra.</p><div class="list" id="pend"></div></div>
-  <div id="ventasBox" hidden><div class="stats" id="vStats"></div><div class="list" id="ventas"></div></div>
-  <div id="leadsBox" hidden><div class="list" id="leads"></div></div>
-  <div id="usersBox">
-  <div class="bar-top"><input id="q" placeholder="Buscar por nombre o correo…"><select id="f"><option value="all">Todos</option><option value="off" selected>Esperando activación</option><option value="on">Activos</option></select><button class="btn ghost" id="reload">Actualizar</button></div>
-  <div class="list" id="list"></div>
-  </div>
+
+  <section data-p="res">
+    <div class="grp">Lo que necesita tu atención</div>
+    <div class="stats" id="todo"></div>
+    <div class="grp">Alumnos</div>
+    <div class="stats" id="sAlu"></div>
+    <div class="grp">Ventas por la web</div>
+    <div class="stats" id="sVen"></div>
+    <div class="grp">Últimas ventas</div>
+    <div class="list" id="lastV"></div>
+  </section>
+
+  <section data-p="act" hidden>
+    <h2>Por activar</h2><p class="sub">Cuentas creadas que todavía no tienen ningún curso. Al activar, el Drive se comparte solo. Si falla, toca <b>“Compartir Drive”</b> y pega su correo como lector.</p>
+    <div class="list" id="actList"></div>
+  </section>
+
+  <section data-p="alu" hidden>
+    <h2>Alumnos</h2><p class="sub">Toca <b>Gestionar</b> para activar o quitar un curso, o mandar la bienvenida por WhatsApp.</p>
+    <div class="bar-top"><input id="q" placeholder="Buscar por nombre o correo…"><button class="btn ghost" id="reload">Actualizar</button></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section data-p="ven" hidden>
+    <h2>Ventas</h2><p class="sub">Pagos que llegan por Mercado Pago.</p>
+    <div class="stats" id="vStats"></div><div class="list" id="ventas"></div>
+  </section>
+
+  <section data-p="pen" hidden>
+    <h2>Pagos sin terminar</h2><p class="sub">Personas que tocaron <b>Comprar</b> y llegaron a Mercado Pago, pero todavía no tienen ese curso activo. Escríbeles para ayudarlas a terminar la compra.</p>
+    <div class="list" id="pend"></div>
+  </section>
+
+  <section data-p="lea" hidden>
+    <h2>Interesados</h2><p class="sub">Dejaron su WhatsApp para ver la clase gratis.</p>
+    <div class="list" id="leads"></div>
+  </section>
+
+  <!-- RESENAS-ADMIN -->
+  <section data-p="rev" hidden>
+    <h2>Reseñas</h2><p class="sub">Reseñas que dejan los alumnos desde el aula. Solo se muestran en la página las que apruebes.</p>
+    <div class="list" id="res"></div>
+  </section>
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
 import { auth, db, isAdmin, onAuthStateChanged, signOut, collection, query, orderBy, limit, getDocs, doc, updateDoc, getDoc, serverTimestamp, WA } from "../js/firebase.js";
-const $=id=>document.getElementById(id); let users=[];
+const $=id=>document.getElementById(id);
+let users=[], leads=[], ventas=[], pend=[], resenas=[], SITE='all', TAB='res';
+try{ SITE=localStorage.getItem('adm_site')||'all'; }catch(e){}
 const P={
-  caldera:{label:'Caldera completo',field:'access',at:'activatedAt',pcol:'progress',total:86,drive:'https://drive.google.com/drive/folders/1BkXwaE-ZCP1YaN3yr8vzfPZkkLGzSskG',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera'},
-  cldT:{label:'Tradicional',field:'cldT',at:'cldTAt',pcol:'progress',total:73,drive:'https://drive.google.com/drive/folders/1KD_MD4r-Xz_JGMvnw5bilm0NqZ2-8sju',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera (caldera tradicional)',fn:'cald_trad'},
-  cldC:{label:'Condensación',field:'cldC',at:'cldCAt',pcol:'progress',total:13,drive:'https://drive.google.com/drive/folders/1z8t1WIuULpd5o6-T3cTfUBcXbaLKge6Q',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera (caldera de condensación)',fn:'cald_cond'},
-  calefon:{label:'Calefón',field:'calefon',at:'calefonAt',pcol:'progress_calefon',total:101,drive:'https://drive.google.com/drive/folders/1yR0QOfEu9D9z-yGz3OIviYX0-8WI-FKd',url:'https://aprendecalefon.github.io/aula/',name:'Aprende Calefón'}};
+  caldera:{label:'Caldera completo',field:'access',at:'activatedAt',pcol:'progress',total:86,drive:'https://drive.google.com/drive/folders/1BkXwaE-ZCP1YaN3yr8vzfPZkkLGzSskG',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera',site:'caldera'},
+  cldT:{label:'Tradicional',field:'cldT',at:'cldTAt',pcol:'progress',total:73,drive:'https://drive.google.com/drive/folders/1KD_MD4r-Xz_JGMvnw5bilm0NqZ2-8sju',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera (caldera tradicional)',fn:'cald_trad',site:'caldera'},
+  cldC:{label:'Condensación',field:'cldC',at:'cldCAt',pcol:'progress',total:13,drive:'https://drive.google.com/drive/folders/1z8t1WIuULpd5o6-T3cTfUBcXbaLKge6Q',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera (caldera de condensación)',fn:'cald_cond',site:'caldera'},
+  calefon:{label:'Calefón',field:'calefon',at:'calefonAt',pcol:'progress_calefon',total:164,drive:'https://drive.google.com/drive/folders/1yR0QOfEu9D9z-yGz3OIviYX0-8WI-FKd',url:'https://aprendecalefon.github.io/aula/',name:'Aprende Calefón',site:'calefon'}};
+const NOM={cald_trad:'Caldera tradicional',cald_cond:'Caldera de condensación',cald_upc:'Agrega condensación',cald_upt:'Agrega tradicional',calefon:'Aprende Calefón',caldera:'Aprende Caldera',pack:'Pack Caldera + Calefón'}, EST={approved:'Aprobado',pending:'Pendiente',in_process:'En proceso',rejected:'Rechazado',cancelled:'Cancelado',refunded:'Devuelto'};
+const CAMPOS={cald_trad:['cldT'],cald_cond:['cldC'],cald_upc:['cldC'],cald_upt:['cldT'],calefon:['calefon'],caldera:['access'],pack:['access','calefon'],prueba:['prueba']};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fdate=t=>t&&t.toDate?t.toDate().toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const money=n=>'$'+Number(n||0).toLocaleString('es-CL');
 const anyOn=u=>!!(u.access||u.calefon||u.cldT||u.cldC);
+const isCal=u=>!!u.calefon, isCld=u=>!!(u.access||u.cldT||u.cldC);
+// a qué web pertenece un curso de compra
+const cursoSites=c=>c==='pack'?['calefon','caldera']:c==='calefon'?['calefon']:(c==='caldera'||String(c||'').startsWith('cald_'))?['caldera']:[];
+const okSite=sites=>SITE==='all'||sites.includes(SITE);
+const userOk=u=>SITE==='all'||(SITE==='calefon'?isCal(u):isCld(u));
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200);}
-function stats(){ $('sTot').textContent=users.length; const on=users.filter(anyOn).length; $('sOn').textContent=on; $('sOff').textContent=users.length-on; $('sCal').textContent=users.filter(u=>u.calefon).length+24; $('sCld').textContent=users.filter(u=>u.access||u.cldT||u.cldC).length; }
+const pctOf=(u,k)=>u.prog[k]!=null?Math.min(100,Math.round(100*u.prog[k]/P[k].total)):null;
+
+/* ---------- navegación ---------- */
+function setTab(t){ TAB=t; document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('sel',b.dataset.t===t)); document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.p!==t); try{history.replaceState(null,'','#'+t);}catch(e){} scrollTo({top:0}); }
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+function setSite(s){ SITE=s; try{localStorage.setItem('adm_site',s);}catch(e){} document.querySelectorAll('#site button').forEach(b=>b.classList.toggle('sel',b.dataset.s===s)); drawAll(); }
+document.querySelectorAll('#site button').forEach(b=>b.onclick=()=>setSite(b.dataset.s));
+
+/* ---------- datos ---------- */
 async function load(){
   $('list').innerHTML='<p>Cargando cuentas…</p>';
   const s=await getDocs(query(collection(db,'users'),orderBy('createdAt','desc'),limit(500)));
-  users=s.docs.map(d=>({id:d.id,...d.data(),prog:{}})); stats(); draw();
+  users=s.docs.map(d=>({id:d.id,...d.data(),prog:{}})); drawAll();
   /* LP-SYNC */ try{ const { setDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); const corto=n=>{const w=String(n||'').trim().split(/\s+/);return w[0]?(w[0]+(w[1]?' '+w[1][0].toUpperCase()+'.':'')):'Un técnico';}; for(const [st,f] of [['calefon',u=>u.calefon],['caldera',u=>u.access||u.cldT||u.cldC]]){ const L=users.filter(f); const rec=L.filter(u=>u.pagadoEn&&u.pagadoEn.seconds).sort((a,b)=>b.pagadoEn.seconds-a.pagadoEn.seconds).slice(0,10).map(u=>({n:corto(u.name),c:st,t:u.pagadoEn.seconds*1000})); await setDoc(doc(db,'public',st),rec.length?{alumnos:L.length,recientes:rec}:{alumnos:L.length},{merge:true}); } }catch(e){ console.warn('No se pudo sincronizar el total público',e); }
   for(const u of users){ for(const k in P){ if(!u[P[k].field]) continue; try{const p=await getDoc(doc(db,P[k].pcol,u.id)); u.prog[k]=p.exists()?(p.data().seen||[]).length:0;}catch(e){} } }
-  draw();
+  drawUsers();
+}
+async function loadLeads(){ try{ const s=await getDocs(query(collection(db,'leads'),orderBy('createdAt','desc'),limit(300))); leads=s.docs.map(d=>d.data()); leads.err=false; }catch(e){ console.error(e); leads=[]; leads.err=true; } drawLeads(); drawSummary(); }
+async function loadVentas(){ try{ const s=await getDocs(query(collection(db,'payments'),orderBy('actualizado','desc'),limit(300))); ventas=s.docs.map(d=>({id:d.id,...d.data()})); ventas.err=false; }catch(e){ console.error(e); ventas=[]; ventas.err=true; } drawVentas(); drawSummary(); }
+async function loadRes(){ try{ const s=await getDocs(query(collection(db,'resenas'),limit(300))); resenas=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.aprobada-b.aprobada)||((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))); resenas.err=false; }catch(e){ console.error(e); resenas=[]; resenas.err=true; } drawRes(); drawSummary(); }
+async function loadPend(){
+  try{ const s=await getDocs(query(collection(db,'intentos'),orderBy('creado','desc'),limit(300)));
+    const us=await getDocs(query(collection(db,'users'),limit(1000))); const U={}; us.docs.forEach(d=>U[d.id]=d.data());
+    const RC=new Set(); try{ (await getDocs(collection(db,'recordatorios'))).docs.forEach(d=>RC.add(d.id)); }catch(e){}
+    const visto=new Set(), L=[];
+    s.docs.map(d=>d.data()).forEach(x=>{ const k=x.uid+'|'+x.curso; if(visto.has(k)||x.curso==='prueba') return; visto.add(k);
+      const u=U[x.uid]||{}; if((CAMPOS[x.curso]||[]).every(c=>u[c])) return; L.push({...x,name:u.name||'',rec:RC.has(x.uid+'_'+x.curso)}); });
+    pend=L; pend.err=false;
+  }catch(e){ console.error(e); pend=[]; pend.err=true; }
+  drawPend(); drawSummary(); }
+
+/* ---------- dibujo ---------- */
+function drawAll(){ drawSummary(); drawUsers(); drawVentas(); drawPend(); drawLeads(); drawRes(); }
+const errMsg='<p class="empty">No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>';
+function counts(){
+  const waiting=users.filter(u=>!anyOn(u));
+  const alu=users.filter(u=>anyOn(u)&&userOk(u));
+  const V=ventas.filter(v=>okSite(cursoSites(v.curso)));
+  const Pn=pend.filter(x=>okSite(cursoSites(x.curso)));
+  const wk=Date.now()-7*864e5;
+  const Ld=leads.filter(x=>okSite([x.page==='calefon'?'calefon':'caldera']));
+  const Ld7=Ld.filter(x=>x.createdAt&&x.createdAt.toDate&&x.createdAt.toDate().getTime()>=wk);
+  const R=resenas.filter(r=>okSite([r.sitio==='caldera'?'caldera':'calefon']));
+  return {waiting,alu,V,Pn,Ld,Ld7,R,Rrev:R.filter(r=>!r.aprobada)};
+}
+function setN(id,n,hot){ const e=$(id); e.textContent=n; e.classList.toggle('hot',!!hot&&n>0); }
+function drawSummary(){
+  const c=counts();
+  setN('nAct',c.waiting.length,true); setN('nAlu',c.alu.length); setN('nVen',c.V.filter(v=>v.estado==='approved').length); setN('nPen',c.Pn.length,true); setN('nLea',c.Ld7.length,true); setN('nRev',c.Rrev.length,true);
+  const card=(n,t,tab,warn)=>`<button class="stat${warn&&n>0?' warn':''}" data-go="${tab}"><b>${n}</b><span>${t}</span><span class="go">Ver →</span></button>`;
+  $('todo').innerHTML=card(c.waiting.length,'cuentas esperando activación','act',1)+card(c.Pn.length,'pagos sin terminar','pen',1)+card(c.Ld7.length,'interesados nuevos (últimos 7 días)','lea',1)+card(c.Rrev.length,'reseñas por revisar','rev',1);
+  const cal=users.filter(isCal).length, cld=users.filter(isCld).length;
+  const t=users.filter(u=>u.cldT&&!u.access).length, co=users.filter(u=>u.cldC&&!u.access).length, full=users.filter(u=>u.access).length;
+  let a='';
+  if(SITE!=='caldera') a+=`<div class="stat"><b>${cal+24}</b><span>alumnos de Calefón (${cal} en la plataforma + 24 de antes)</span></div>`;
+  if(SITE!=='calefon') a+=`<div class="stat"><b>${cld}</b><span>alumnos de Caldera · ${full} completo, ${t} solo tradicional, ${co} solo condensación</span></div>`;
+  a+=`<div class="stat"><b>${users.length}</b><span>cuentas creadas en total</span></div>`;
+  $('sAlu').innerHTML=a;
+  const ok=c.V.filter(v=>v.estado==='approved'), mes=new Date(); mes.setDate(1); mes.setHours(0,0,0,0);
+  const delMes=ok.filter(v=>v.actualizado&&v.actualizado.toDate&&v.actualizado.toDate()>=mes);
+  $('sVen').innerHTML=ventas.err?errMsg:`<div class="stat"><b>${money(delMes.reduce((a,v)=>a+Number(v.monto||0),0))}</b><span>vendido este mes (${delMes.length} ventas)</span></div><div class="stat"><b>${money(ok.reduce((a,v)=>a+Number(v.monto||0),0))}</b><span>total vendido (${ok.length} ventas)</span></div>`;
+  $('lastV').innerHTML=ok.length?ok.slice(0,5).map(ventaRow).join(''):'<p class="empty">Aún no hay ventas por la web.</p>';
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
 }
 function prodRow(u,k){ const c=P[k], on=!!u[c.field];
   const msg=encodeURIComponent(`Hola ${(u.name||'').split(' ')[0]}! Tu acceso a ${c.name} ya está activo ✅\n\nEntra aquí con tu correo ${u.email}:\n${c.url}\n\nComunidad de técnicos: https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9`);
-  const pr=u.prog[k]!=null?' · '+Math.min(100,Math.round(100*u.prog[k]/c.total))+'%':'';
-  return `<div class="prow"><span class="badge ${on?'b-on':'b-off'}">${c.label}: ${on?'activo'+pr:'sin activar'}</span>
+  const p=pctOf(u,k), pr=p!=null?' · '+p+'%':'';
+  return `<div class="prow"><span class="badge ${on?'b-on':'b-off'}" style="margin-left:0">${c.label}: ${on?'activo'+pr:'sin activar'}</span>
     ${on?`<button class="btn off" data-k="${k}" data-id="${u.id}" data-v="0">Quitar</button>`:`<button class="btn on" data-k="${k}" data-id="${u.id}" data-v="1">Activar ${c.label}</button>`}
     <a class="btn ghost" href="${c.drive}" target="_blank" rel="noopener">Compartir Drive</a>
     ${on?`<a class="btn ghost" href="${WA}${msg}" target="_blank" rel="noopener">Bienvenida</a>`:''}</div>`; }
-function draw(){
-  const q=$('q').value.trim().toLowerCase(), f=$('f').value;
-  const L=users.filter(u=>(f==='all'||(f==='on')===anyOn(u))&&(!q||(u.name||'').toLowerCase().includes(q)||(u.email||'').includes(q)));
-  $('list').innerHTML=L.length?L.map(u=>`<div class="u"><div><div class="nm">${esc(u.name||'(sin nombre)')}</div><div class="em">${esc(u.email)} <button class="lnk" data-copy="${esc(u.email)}">copiar</button></div><div class="meta">Registro: ${fdate(u.createdAt)}</div></div>
-    <div class="acts">${u.access||!(u.cldT||u.cldC)?prodRow(u,'caldera'):''}${u.access?'':prodRow(u,'cldT')+prodRow(u,'cldC')}${prodRow(u,'calefon')}</div></div>`).join(''):'<p>No hay cuentas en esta lista.</p>';
-  $('list').querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v==='1'; if(!v&&!confirm('¿Quitar este acceso?'))return; setAccess(b.dataset.id,b.dataset.k,v,b); });
-  $('list').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{await navigator.clipboard.writeText(b.dataset.copy);toast('Correo copiado');}catch(e){prompt('Copia el correo:',b.dataset.copy);} });
+const prodKeys=u=>{ const ks=[]; if(u.access||!(u.cldT||u.cldC)) ks.push('caldera'); if(!u.access) ks.push('cldT','cldC'); ks.push('calefon'); return ks.filter(k=>SITE==='all'||P[k].site===SITE); };
+function chips(u){ return Object.keys(P).filter(k=>u[P[k].field]).map(k=>{ const p=pctOf(u,k); return `<span class="chip ${P[k].site==='calefon'?'cal':'cld'}">${P[k].label}${p!=null?' · '+p+'%':''}</span>`; }).join(''); }
+const who=u=>`<div class="nm">${esc(u.name||'(sin nombre)')}</div><div class="em">${esc(u.email)} <button class="lnk" data-copy="${esc(u.email)}">copiar</button></div>`;
+const OPEN=new Set();
+function drawUsers(){
+  const q=$('q').value.trim().toLowerCase(), c=counts();
+  const L=c.alu.filter(u=>!q||(u.name||'').toLowerCase().includes(q)||(u.email||'').includes(q));
+  $('list').innerHTML=L.length?L.map(u=>`<div class="u"><div>${who(u)}<div>${chips(u)}</div><div class="meta">Registro: ${fdate(u.createdAt)}</div></div>
+    <div class="acts"><button class="btn ghost" data-m="${u.id}">${OPEN.has(u.id)?'Cerrar':'Gestionar'}</button></div>
+    ${OPEN.has(u.id)?`<div class="manage">${prodKeys(u).map(k=>prodRow(u,k)).join('')}</div>`:''}</div>`).join(''):'<p class="empty">No hay alumnos en esta lista.</p>';
+  $('list').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const id=b.dataset.m; OPEN.has(id)?OPEN.delete(id):OPEN.add(id); drawUsers(); });
+  const W=c.waiting;
+  $('actList').innerHTML=W.length?W.map(u=>`<div class="u"><div>${who(u)}<div class="meta">Registro: ${fdate(u.createdAt)}</div></div><div class="acts">${prodKeys(u).map(k=>prodRow(u,k)).join('')}</div></div>`).join(''):'<p class="empty">No hay cuentas esperando activación. 🎉</p>';
+  wire($('list')); wire($('actList'));
+}
+function wire(root){
+  root.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v==='1'; if(!v&&!confirm('¿Quitar este acceso?'))return; setAccess(b.dataset.id,b.dataset.k,v,b); });
+  root.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{await navigator.clipboard.writeText(b.dataset.copy);toast('Correo copiado');}catch(e){prompt('Copia el correo:',b.dataset.copy);} });
 }
 async function setAccess(id,k,val,btn){ const c=P[k]; btn.disabled=true;
   try{ await updateDoc(doc(db,'users',id),val?{[c.field]:true,[c.at]:serverTimestamp()}:{[c.field]:false});
-    const u=users.find(x=>x.id===id); u[c.field]=val; stats(); toast(val?c.label+' activado':'Acceso quitado'); draw();
+    const u=users.find(x=>x.id===id); u[c.field]=val; if(val) OPEN.add(id); toast(val?c.label+' activado':'Acceso quitado'); drawSummary(); drawUsers();
     if(val){ try{ const { compartirAcceso } = await import('../js/firebase.js'); const r=await compartirAcceso(c.fn||(k==='calefon'?'calefon':'caldera'), id);
         toast(r.ok?c.label+' activado y Drive compartido ✓':'Activado, pero no se pudo compartir el Drive: compártelo a mano'); }
       catch(e){ console.error(e); toast('Activado. Comparte el Drive a mano (no se pudo automático)'); } } }
   catch(e){ console.error(e); toast('No se pudo guardar. Revisa las reglas de Firestore.'); btn.disabled=false; } }
-async function loadLeads(){ $('leads').innerHTML='<p>Cargando interesados…</p>';
-  try{ const s=await getDocs(query(collection(db,'leads'),orderBy('createdAt','desc'),limit(300)));
-    const L=s.docs.map(d=>d.data());
-    $('leads').innerHTML=L.length?L.map(x=>{ const ph=String(x.phone||'').replace(/[^\d]/g,''); const msg=encodeURIComponent(`Hola ${(x.name||'').split(' ')[0]}! Soy Seba de ${x.page==='calefon'?'Aprende Calefón':'Aprende Caldera'} 👋 ¿Alcanzaste a ver la clase gratis? Si tienes alguna duda del curso te ayudo por acá.`);
-      return `<div class="u"><div><div class="nm">${esc(x.name)}</div><div class="em">+${esc(ph)} · ${x.page==='calefon'?'Calefón':'Caldera'}</div><div class="meta">${fdate(x.createdAt)} · vio: ${esc(x.lesson||'')}</div></div><div class="acts"><div class="prow"><a class="btn on" href="https://wa.me/${ph}?text=${msg}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div></div>`; }).join(''):'<p>Aún no hay interesados.</p>';
-  }catch(e){ console.error(e); $('leads').innerHTML='<p>No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>'; } }
-function tab(k){ ['U','L','V','P','R'].forEach(x=>{ $('tab'+x).style.borderColor=x===k?'var(--ink)':''; }); $('usersBox').hidden=k!=='U'; $('leadsBox').hidden=k!=='L'; $('ventasBox').hidden=k!=='V'; $('pendBox').hidden=k!=='P'; $('resBox').hidden=k!=='R'; }
-$('tabU').onclick=()=>tab('U');
-$('tabL').onclick=()=>{ tab('L'); loadLeads(); };
-$('tabV').onclick=()=>{ tab('V'); loadVentas(); };
-$('tabP').onclick=()=>{ tab('P'); loadPend(); };
-$('tabR').onclick=()=>{ tab('R'); loadRes(); };
-async function loadRes(){ $('res').innerHTML='<p>Cargando reseñas…</p>';
-  try{ const s=await getDocs(query(collection(db,'resenas'),limit(300)));
-    const R=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.aprobada-b.aprobada)||((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
-    $('res').innerHTML=R.length?R.map(r=>`<div class="u"><div><div class="nm">${'★'.repeat(r.stars||0)} ${esc(r.name)} · ${r.sitio==='caldera'?'Caldera':'Calefón'}<span class="badge ${r.aprobada?'b-on':'b-off'}">${r.aprobada?'publicada':'en revisión'}</span></div><div class="meta">${fdate(r.createdAt)}</div><div style="margin-top:6px">${esc(r.text)}</div></div>
-      <div class="acts"><div class="prow">${r.aprobada?`<button class="btn off" data-r="${r.id}" data-v="0">Ocultar</button>`:`<button class="btn on" data-r="${r.id}" data-v="1">Publicar</button>`}<button class="btn ghost" data-del="${r.id}">Borrar</button></div></div></div>`).join(''):'<p>Todavía no hay reseñas.</p>';
-    $('res').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await updateDoc(doc(db,'resenas',b.dataset.r),{aprobada:b.dataset.v==='1'}); toast(b.dataset.v==='1'?'Reseña publicada':'Reseña oculta'); loadRes(); }catch(e){ console.error(e); toast('No se pudo guardar'); b.disabled=false; } });
-    $('res').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Borrar esta reseña?')) return; try{ const { deleteDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); await deleteDoc(doc(db,'resenas',b.dataset.del)); toast('Reseña borrada'); loadRes(); }catch(e){ console.error(e); toast('No se pudo borrar'); } });
-  }catch(e){ console.error(e); $('res').innerHTML='<p>No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>'; } }
-const CAMPOS={cald_trad:['cldT'],cald_cond:['cldC'],cald_upc:['cldC'],cald_upt:['cldT'],calefon:['calefon'],caldera:['access'],pack:['access','calefon'],prueba:['prueba']};
-async function loadPend(){ $('pend').innerHTML='<p>Cargando…</p>';
-  try{ const s=await getDocs(query(collection(db,'intentos'),orderBy('creado','desc'),limit(300)));
-    const us=await getDocs(query(collection(db,'users'),limit(1000))); const U={}; us.docs.forEach(d=>U[d.id]=d.data());
-    const RC=new Set(); try{ (await getDocs(collection(db,'recordatorios'))).docs.forEach(d=>RC.add(d.id)); }catch(e){}
-    const visto=new Set(), P=[];
-    s.docs.map(d=>d.data()).forEach(x=>{ const k=x.uid+'|'+x.curso; if(visto.has(k)||x.curso==='prueba') return; visto.add(k);
-      const u=U[x.uid]||{}; if((CAMPOS[x.curso]||[]).every(c=>u[c])) return; P.push({...x,name:u.name||''}); });
-    $('pend').innerHTML=P.length?P.map(x=>{ const nom=(x.name||'').split(' ')[0]; const curso=NOM[x.curso]||x.curso;
+const ventaRow=v=>`<div class="u"><div><div class="nm">${esc(NOM[v.curso]||v.curso||'—')} · ${money(v.monto)}<span class="badge ${v.estado==='approved'?'b-on':'b-off'}">${EST[v.estado]||esc(v.estado||'')}</span>${v.revisar?'<span class="badge b-off">Revisar monto</span>':''}</div><div class="em">${esc(v.email||'')}</div><div class="meta">${fdate(v.actualizado)} · pago N° ${esc(v.id)} · ${esc(v.metodo||'')}${v.activado?' · curso activado automáticamente':''}${v.activado?(v.drive?' · Drive compartido ✓':' · <b style="color:#b45309">⚠ compartir Drive a mano con '+esc(v.driveEmail||v.email||'')+'</b>'):''}</div></div></div>`;
+function drawVentas(){
+  if(ventas.err){ $('vStats').innerHTML=''; $('ventas').innerHTML=errMsg; return; }
+  const V=counts().V, ok=V.filter(v=>v.estado==='approved'), total=ok.reduce((a,v)=>a+Number(v.monto||0),0), mes=new Date(); mes.setDate(1); mes.setHours(0,0,0,0);
+  const delMes=ok.filter(v=>v.actualizado&&v.actualizado.toDate&&v.actualizado.toDate()>=mes);
+  $('vStats').innerHTML=`<div class="stat"><b>${ok.length}</b><span>ventas aprobadas</span></div><div class="stat"><b>${money(total)}</b><span>total vendido</span></div><div class="stat"><b>${money(delMes.reduce((a,v)=>a+Number(v.monto||0),0))}</b><span>este mes (${delMes.length})</span></div>`;
+  $('ventas').innerHTML=V.length?V.map(ventaRow).join(''):'<p class="empty">Aún no hay ventas por la web.</p>';
+}
+function drawPend(){
+  if(pend.err){ $('pend').innerHTML=errMsg; return; }
+  const L=counts().Pn;
+  $('pend').innerHTML=L.length?L.map(x=>{ const nom=(x.name||'').split(' ')[0]; const curso=NOM[x.curso]||x.curso;
       const asunto=encodeURIComponent('Tu acceso a '+curso);
       const cald=x.curso==='caldera'||x.curso==='pack'||String(x.curso).startsWith('cald_'); const web=cald?'https://aprendecaldera.github.io':'https://aprendecalefon.github.io'; const FIN_ADM=cald?['2026-12-06T00:00:00-03:00','sábado 5 de diciembre']:['2026-12-01T00:00:00-03:00','lunes 30 de noviembre'];
       const cuerpo=encodeURIComponent(`Hola${nom?' '+nom:''}! Soy Sebastián, de ${curso} 👋\n\nVi que empezaste la compra pero no alcanzaste a terminarla. ¿Tuviste algún problema con el pago? Si quieres te ayudo por acá o por WhatsApp al +56 9 9399 2990.\n\nSi quieres terminarla, es acá:\n${web}/comprar/?curso=${x.curso}\n\n${new Date()<new Date(FIN_ADM[0])?'⏰ Ojo: el precio de lanzamiento ($'+Number(x.precio||0).toLocaleString('es-CL')+') es solo hasta este '+FIN_ADM[1]+'. Después sube.\n\n':''}Apenas se confirma el pago tienes acceso inmediato, y cuentas con 7 días de garantía: si el curso no te sirve, te devolvemos tu dinero.\n\nSaludos,\nSebastián`);
-      return `<div class="u"><div><div class="nm">${esc(x.name||'(sin nombre)')} · ${esc(curso)} · $${Number(x.precio||0).toLocaleString('es-CL')}</div><div class="em">${esc(x.email||'')} <button class="lnk" data-copy="${esc(x.email||'')}">copiar</button></div><div class="meta">${fdate(x.creado)}${RC.has(x.uid+'_'+x.curso)?' · 📧 recordatorio automático enviado':''}</div></div><div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(x.email||'')}&su=${asunto}&body=${cuerpo}">✉️ Escribir por Gmail</a></div></div>`; }).join(''):'<p>No hay pagos sin terminar. 🎉</p>';
-    $('pend').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{ navigator.clipboard.writeText(b.dataset.copy); b.textContent='copiado'; });
-  }catch(e){ console.error(e); $('pend').innerHTML='<p>No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>'; } }
-const NOM={cald_trad:'Caldera tradicional',cald_cond:'Caldera de condensación',cald_upc:'Agrega condensación',cald_upt:'Agrega tradicional',calefon:'Aprende Calefón',caldera:'Aprende Caldera',pack:'Pack Caldera + Calefón'}, EST={approved:'Aprobado',pending:'Pendiente',in_process:'En proceso',rejected:'Rechazado',cancelled:'Cancelado',refunded:'Devuelto'};
-async function loadVentas(){ $('ventas').innerHTML='<p>Cargando ventas…</p>';
-  try{ const s=await getDocs(query(collection(db,'payments'),orderBy('actualizado','desc'),limit(300)));
-    const V=s.docs.map(d=>({id:d.id,...d.data()})), ok=V.filter(v=>v.estado==='approved');
-    const total=ok.reduce((a,v)=>a+Number(v.monto||0),0), mes=new Date(); mes.setDate(1); mes.setHours(0,0,0,0);
-    const delMes=ok.filter(v=>v.actualizado&&v.actualizado.toDate&&v.actualizado.toDate()>=mes);
-    $('vStats').innerHTML=`<div class="stat"><b>${ok.length}</b><span>ventas aprobadas</span></div><div class="stat"><b>$${total.toLocaleString('es-CL')}</b><span>total vendido</span></div><div class="stat"><b>$${delMes.reduce((a,v)=>a+Number(v.monto||0),0).toLocaleString('es-CL')}</b><span>este mes (${delMes.length})</span></div>`;
-    $('ventas').innerHTML=V.length?V.map(v=>`<div class="u"><div><div class="nm">${esc(NOM[v.curso]||v.curso||'—')} · $${Number(v.monto||0).toLocaleString('es-CL')}<span class="badge ${v.estado==='approved'?'b-on':'b-off'}">${EST[v.estado]||esc(v.estado||'')}</span>${v.revisar?'<span class="badge b-off">Revisar monto</span>':''}</div><div class="em">${esc(v.email||'')}</div><div class="meta">${fdate(v.actualizado)} · pago N° ${esc(v.id)} · ${esc(v.metodo||'')}${v.activado?' · curso activado automáticamente':''}${v.activado?(v.drive?' · Drive compartido ✓':' · <b style="color:#b45309">⚠ compartir Drive a mano con '+esc(v.driveEmail||v.email||'')+'</b>'):''}</div></div></div>`).join(''):'<p>Aún no hay ventas por la web.</p>';
-  }catch(e){ console.error(e); $('ventas').innerHTML='<p>No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>'; } }
-$('q').oninput=draw; $('f').onchange=draw; $('reload').onclick=load;
+      return `<div class="u"><div><div class="nm">${esc(x.name||'(sin nombre)')} · ${esc(curso)} · ${money(x.precio)}</div><div class="em">${esc(x.email||'')} <button class="lnk" data-copy="${esc(x.email||'')}">copiar</button></div><div class="meta">${fdate(x.creado)}${x.rec?' · 📧 recordatorio automático enviado':''}</div></div><div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(x.email||'')}&su=${asunto}&body=${cuerpo}">✉️ Escribir por Gmail</a></div></div>`; }).join(''):'<p class="empty">No hay pagos sin terminar. 🎉</p>';
+  wire($('pend'));
+}
+function drawLeads(){
+  if(leads.err){ $('leads').innerHTML=errMsg; return; }
+  const L=counts().Ld;
+  $('leads').innerHTML=L.length?L.map(x=>{ const ph=String(x.phone||'').replace(/[^\d]/g,''); const msg=encodeURIComponent(`Hola ${(x.name||'').split(' ')[0]}! Soy Seba de ${x.page==='calefon'?'Aprende Calefón':'Aprende Caldera'} 👋 ¿Alcanzaste a ver la clase gratis? Si tienes alguna duda del curso te ayudo por acá.`);
+      return `<div class="u"><div><div class="nm">${esc(x.name)}</div><div class="em">+${esc(ph)} · ${x.page==='calefon'?'Calefón':'Caldera'}</div><div class="meta">${fdate(x.createdAt)} · vio: ${esc(x.lesson||'')}</div></div><div class="acts"><div class="prow"><a class="btn on" href="https://wa.me/${ph}?text=${msg}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div></div>`; }).join(''):'<p class="empty">Aún no hay interesados.</p>';
+}
+function drawRes(){
+  if(resenas.err){ $('res').innerHTML=errMsg; return; }
+  const R=counts().R;
+  $('res').innerHTML=R.length?R.map(r=>`<div class="u"><div><div class="nm">${'★'.repeat(r.stars||0)} ${esc(r.name)} · ${r.sitio==='caldera'?'Caldera':'Calefón'}<span class="badge ${r.aprobada?'b-on':'b-off'}">${r.aprobada?'publicada':'en revisión'}</span></div><div class="meta">${fdate(r.createdAt)}</div><div style="margin-top:6px">${esc(r.text)}</div></div>
+      <div class="acts"><div class="prow">${r.aprobada?`<button class="btn off" data-r="${r.id}" data-v="0">Ocultar</button>`:`<button class="btn on" data-r="${r.id}" data-v="1">Publicar</button>`}<button class="btn ghost" data-del="${r.id}">Borrar</button></div></div></div>`).join(''):'<p class="empty">Todavía no hay reseñas.</p>';
+  $('res').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await updateDoc(doc(db,'resenas',b.dataset.r),{aprobada:b.dataset.v==='1'}); toast(b.dataset.v==='1'?'Reseña publicada':'Reseña oculta'); loadRes(); }catch(e){ console.error(e); toast('No se pudo guardar'); b.disabled=false; } });
+  $('res').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Borrar esta reseña?')) return; try{ const { deleteDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); await deleteDoc(doc(db,'resenas',b.dataset.del)); toast('Reseña borrada'); loadRes(); }catch(e){ console.error(e); toast('No se pudo borrar'); } });
+}
+$('q').oninput=drawUsers; $('reload').onclick=()=>{ load(); loadVentas(); loadPend(); loadLeads(); loadRes(); };
 $('out').onclick=async e=>{e.preventDefault();await signOut(auth);location.href='../';};
 onAuthStateChanged(auth,async u=>{
   if(!u){ location.replace('../cuenta/?next=/admin/'); return; }
   $('wait').hidden=true;
   if(!isAdmin(u)){ $('deny').hidden=false; $('denyTxt').textContent='Iniciaste sesión como '+u.email+'.'; return; }
-  $('app').hidden=false; try{ await load(); }catch(e){ console.error(e); $('list').innerHTML='<p>No se pudieron leer las cuentas. Revisa que las reglas de Firestore estén publicadas.</p>'; }
+  $('app').hidden=false; $('tabs').hidden=false;
+  document.querySelectorAll('#site button').forEach(b=>b.classList.toggle('sel',b.dataset.s===SITE));
+  const h=location.hash.slice(1); if(document.querySelector(`#tabs button[data-t="${h}"]`)) setTab(h);
+  loadVentas(); loadPend(); loadLeads(); loadRes();
+  try{ await load(); }catch(e){ console.error(e); $('list').innerHTML=errMsg; }
 });
 </script>
 </body></html>
