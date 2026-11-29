@@ -51,18 +51,20 @@ header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1100px;
 import { auth, db, isAdmin, onAuthStateChanged, signOut, collection, query, orderBy, limit, getDocs, doc, updateDoc, getDoc, serverTimestamp, WA } from "../js/firebase.js";
 const $=id=>document.getElementById(id); let users=[];
 const P={
-  caldera:{label:'Caldera',field:'access',at:'activatedAt',pcol:'progress',total:86,drive:'https://drive.google.com/drive/folders/1BkXwaE-ZCP1YaN3yr8vzfPZkkLGzSskG',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera'},
+  caldera:{label:'Caldera completo',field:'access',at:'activatedAt',pcol:'progress',total:86,drive:'https://drive.google.com/drive/folders/1BkXwaE-ZCP1YaN3yr8vzfPZkkLGzSskG',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera'},
+  cldT:{label:'Tradicional',field:'cldT',at:'cldTAt',pcol:'progress',total:73,drive:'https://drive.google.com/drive/folders/1KD_MD4r-Xz_JGMvnw5bilm0NqZ2-8sju',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera (caldera tradicional)',fn:'cald_trad'},
+  cldC:{label:'Condensación',field:'cldC',at:'cldCAt',pcol:'progress',total:13,drive:'https://drive.google.com/drive/folders/1z8t1WIuULpd5o6-T3cTfUBcXbaLKge6Q',url:'https://aprendecaldera.github.io/aula/',name:'Aprende Caldera (caldera de condensación)',fn:'cald_cond'},
   calefon:{label:'Calefón',field:'calefon',at:'calefonAt',pcol:'progress_calefon',total:101,drive:'https://drive.google.com/drive/folders/1yR0QOfEu9D9z-yGz3OIviYX0-8WI-FKd',url:'https://aprendecalefon.github.io/aula/',name:'Aprende Calefón'}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fdate=t=>t&&t.toDate?t.toDate().toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'}):'—';
-const anyOn=u=>!!(u.access||u.calefon);
+const anyOn=u=>!!(u.access||u.calefon||u.cldT||u.cldC);
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200);}
-function stats(){ $('sTot').textContent=users.length; const on=users.filter(anyOn).length; $('sOn').textContent=on; $('sOff').textContent=users.length-on; $('sCal').textContent=users.filter(u=>u.calefon).length+24; $('sCld').textContent=users.filter(u=>u.access).length; }
+function stats(){ $('sTot').textContent=users.length; const on=users.filter(anyOn).length; $('sOn').textContent=on; $('sOff').textContent=users.length-on; $('sCal').textContent=users.filter(u=>u.calefon).length+24; $('sCld').textContent=users.filter(u=>u.access||u.cldT||u.cldC).length; }
 async function load(){
   $('list').innerHTML='<p>Cargando cuentas…</p>';
   const s=await getDocs(query(collection(db,'users'),orderBy('createdAt','desc'),limit(500)));
   users=s.docs.map(d=>({id:d.id,...d.data(),prog:{}})); stats(); draw();
-  /* LP-SYNC */ try{ const { setDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); const corto=n=>{const w=String(n||'').trim().split(/\s+/);return w[0]?(w[0]+(w[1]?' '+w[1][0].toUpperCase()+'.':'')):'Un técnico';}; for(const [st,f] of [['calefon',u=>u.calefon],['caldera',u=>u.access]]){ const L=users.filter(f); const rec=L.filter(u=>u.pagadoEn&&u.pagadoEn.seconds).sort((a,b)=>b.pagadoEn.seconds-a.pagadoEn.seconds).slice(0,10).map(u=>({n:corto(u.name),c:st,t:u.pagadoEn.seconds*1000})); await setDoc(doc(db,'public',st),rec.length?{alumnos:L.length,recientes:rec}:{alumnos:L.length},{merge:true}); } }catch(e){ console.warn('No se pudo sincronizar el total público',e); }
+  /* LP-SYNC */ try{ const { setDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); const corto=n=>{const w=String(n||'').trim().split(/\s+/);return w[0]?(w[0]+(w[1]?' '+w[1][0].toUpperCase()+'.':'')):'Un técnico';}; for(const [st,f] of [['calefon',u=>u.calefon],['caldera',u=>u.access||u.cldT||u.cldC]]){ const L=users.filter(f); const rec=L.filter(u=>u.pagadoEn&&u.pagadoEn.seconds).sort((a,b)=>b.pagadoEn.seconds-a.pagadoEn.seconds).slice(0,10).map(u=>({n:corto(u.name),c:st,t:u.pagadoEn.seconds*1000})); await setDoc(doc(db,'public',st),rec.length?{alumnos:L.length,recientes:rec}:{alumnos:L.length},{merge:true}); } }catch(e){ console.warn('No se pudo sincronizar el total público',e); }
   for(const u of users){ for(const k in P){ if(!u[P[k].field]) continue; try{const p=await getDoc(doc(db,P[k].pcol,u.id)); u.prog[k]=p.exists()?(p.data().seen||[]).length:0;}catch(e){} } }
   draw();
 }
@@ -77,14 +79,14 @@ function draw(){
   const q=$('q').value.trim().toLowerCase(), f=$('f').value;
   const L=users.filter(u=>(f==='all'||(f==='on')===anyOn(u))&&(!q||(u.name||'').toLowerCase().includes(q)||(u.email||'').includes(q)));
   $('list').innerHTML=L.length?L.map(u=>`<div class="u"><div><div class="nm">${esc(u.name||'(sin nombre)')}</div><div class="em">${esc(u.email)} <button class="lnk" data-copy="${esc(u.email)}">copiar</button></div><div class="meta">Registro: ${fdate(u.createdAt)}</div></div>
-    <div class="acts">${prodRow(u,'caldera')}${prodRow(u,'calefon')}</div></div>`).join(''):'<p>No hay cuentas en esta lista.</p>';
+    <div class="acts">${u.access||!(u.cldT||u.cldC)?prodRow(u,'caldera'):''}${u.access?'':prodRow(u,'cldT')+prodRow(u,'cldC')}${prodRow(u,'calefon')}</div></div>`).join(''):'<p>No hay cuentas en esta lista.</p>';
   $('list').querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v==='1'; if(!v&&!confirm('¿Quitar este acceso?'))return; setAccess(b.dataset.id,b.dataset.k,v,b); });
   $('list').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{await navigator.clipboard.writeText(b.dataset.copy);toast('Correo copiado');}catch(e){prompt('Copia el correo:',b.dataset.copy);} });
 }
 async function setAccess(id,k,val,btn){ const c=P[k]; btn.disabled=true;
   try{ await updateDoc(doc(db,'users',id),val?{[c.field]:true,[c.at]:serverTimestamp()}:{[c.field]:false});
     const u=users.find(x=>x.id===id); u[c.field]=val; stats(); toast(val?c.label+' activado':'Acceso quitado'); draw();
-    if(val){ try{ const { compartirAcceso } = await import('../js/firebase.js'); const r=await compartirAcceso(k==='calefon'?'calefon':'caldera', id);
+    if(val){ try{ const { compartirAcceso } = await import('../js/firebase.js'); const r=await compartirAcceso(c.fn||(k==='calefon'?'calefon':'caldera'), id);
         toast(r.ok?c.label+' activado y Drive compartido ✓':'Activado, pero no se pudo compartir el Drive: compártelo a mano'); }
       catch(e){ console.error(e); toast('Activado. Comparte el Drive a mano (no se pudo automático)'); } } }
   catch(e){ console.error(e); toast('No se pudo guardar. Revisa las reglas de Firestore.'); btn.disabled=false; } }
@@ -108,7 +110,7 @@ async function loadRes(){ $('res').innerHTML='<p>Cargando reseñas…</p>';
     $('res').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await updateDoc(doc(db,'resenas',b.dataset.r),{aprobada:b.dataset.v==='1'}); toast(b.dataset.v==='1'?'Reseña publicada':'Reseña oculta'); loadRes(); }catch(e){ console.error(e); toast('No se pudo guardar'); b.disabled=false; } });
     $('res').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Borrar esta reseña?')) return; try{ const { deleteDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); await deleteDoc(doc(db,'resenas',b.dataset.del)); toast('Reseña borrada'); loadRes(); }catch(e){ console.error(e); toast('No se pudo borrar'); } });
   }catch(e){ console.error(e); $('res').innerHTML='<p>No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>'; } }
-const CAMPOS={calefon:['calefon'],caldera:['access'],pack:['access','calefon'],prueba:['prueba']};
+const CAMPOS={cald_trad:['cldT'],cald_cond:['cldC'],cald_upc:['cldC'],cald_upt:['cldT'],calefon:['calefon'],caldera:['access'],pack:['access','calefon'],prueba:['prueba']};
 async function loadPend(){ $('pend').innerHTML='<p>Cargando…</p>';
   try{ const s=await getDocs(query(collection(db,'intentos'),orderBy('creado','desc'),limit(300)));
     const us=await getDocs(query(collection(db,'users'),limit(1000))); const U={}; us.docs.forEach(d=>U[d.id]=d.data());
@@ -123,7 +125,7 @@ async function loadPend(){ $('pend').innerHTML='<p>Cargando…</p>';
       return `<div class="u"><div><div class="nm">${esc(x.name||'(sin nombre)')} · ${esc(curso)} · $${Number(x.precio||0).toLocaleString('es-CL')}</div><div class="em">${esc(x.email||'')} <button class="lnk" data-copy="${esc(x.email||'')}">copiar</button></div><div class="meta">${fdate(x.creado)}${RC.has(x.uid+'_'+x.curso)?' · 📧 recordatorio automático enviado':''}</div></div><div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(x.email||'')}&su=${asunto}&body=${cuerpo}">✉️ Escribir por Gmail</a></div></div>`; }).join(''):'<p>No hay pagos sin terminar. 🎉</p>';
     $('pend').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{ navigator.clipboard.writeText(b.dataset.copy); b.textContent='copiado'; });
   }catch(e){ console.error(e); $('pend').innerHTML='<p>No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>'; } }
-const NOM={calefon:'Aprende Calefón',caldera:'Aprende Caldera',pack:'Pack Caldera + Calefón'}, EST={approved:'Aprobado',pending:'Pendiente',in_process:'En proceso',rejected:'Rechazado',cancelled:'Cancelado',refunded:'Devuelto'};
+const NOM={cald_trad:'Caldera tradicional',cald_cond:'Caldera de condensación',cald_upc:'Agrega condensación',cald_upt:'Agrega tradicional',calefon:'Aprende Calefón',caldera:'Aprende Caldera',pack:'Pack Caldera + Calefón'}, EST={approved:'Aprobado',pending:'Pendiente',in_process:'En proceso',rejected:'Rechazado',cancelled:'Cancelado',refunded:'Devuelto'};
 async function loadVentas(){ $('ventas').innerHTML='<p>Cargando ventas…</p>';
   try{ const s=await getDocs(query(collection(db,'payments'),orderBy('actualizado','desc'),limit(300)));
     const V=s.docs.map(d=>({id:d.id,...d.data()})), ok=V.filter(v=>v.estado==='approved');
