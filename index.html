@@ -1231,11 +1231,11 @@ section{background:transparent}
   </div>
 </section>
 <!-- CALDERA-SEPARADOS --><section class="mkSec" id="precio"><div class="mkW">
-  <div class="mkHead"><span class="eyebrow">Precio de lanzamiento</span><h2>Elige cómo <em>empezar</em></h2><p>Pago único · acceso permanente · el curso se activa al instante al pagar.</p></div>
+  <div class="mkHead"><span class="eyebrow">Precio de lanzamiento</span><h2>Elige cómo <em>empezar</em></h2><p>Pago único · acceso permanente · el curso se activa al instante al pagar.</p><p class="cpUp">⏳ Hasta el lunes 30 de noviembre. Desde el 1 de diciembre: tradicional <b>$89.990</b> · condensación <b>$49.990</b> · ambos <b>$119.990</b></p></div>
   <div class="cpG">
-    <div class="cpC"><small>CURSO 1</small><b>Caldera mural tradicional</b><span class="cpP">$34.990</span><ul><li>73 clases: bases, componentes, lógica y diagnóstico por código de error</li><li>Más de 50 manuales en PDF</li><li>Certificado y comunidad</li></ul><a class="cpB sec" href="comprar/?curso=cald_trad">Comprar tradicional</a></div>
-    <div class="cpC hi"><span class="cpTag">RECOMENDADO · AHORRAS $9.990</span><small>FORMACIÓN COMPLETA</small><b>Ambos cursos + manuales</b><span class="cpP">$49.990 <s>$59.980</s></span><ul><li>Caldera tradicional + condensación: 86 clases</li><li>Más de 50 manuales en PDF</li><li>Certificado y comunidad de técnicos</li></ul><a class="cpB" href="comprar/?curso=caldera">Comprar ambos cursos</a><span class="cpN">Precio de lanzamiento hasta el lunes 30 de noviembre</span></div>
-    <div class="cpC"><small>CURSO 2</small><b>Caldera de condensación</b><span class="cpP">$24.990</span><ul><li>13 clases: tecnología, funcionamiento y diagnóstico</li><li>Ideal si ya dominas la caldera tradicional</li><li>Certificado y comunidad</li></ul><a class="cpB sec" href="comprar/?curso=cald_cond">Comprar condensación</a></div>
+    <div class="cpC"><small>CURSO 1</small><b>Caldera mural tradicional</b><span class="cpP" data-cp="trad">$34.990 <s>$89.990</s></span><ul><li>73 clases: bases, componentes, lógica y diagnóstico por código de error</li><li>Más de 50 manuales en PDF</li><li>Certificado y comunidad</li></ul><a class="cpB sec" href="comprar/?curso=cald_trad">Comprar tradicional</a></div>
+    <div class="cpC hi"><span class="cpTag">RECOMENDADO · AHORRAS $9.990</span><small>FORMACIÓN COMPLETA</small><b>Ambos cursos + manuales</b><span class="cpP" data-cp="pack">$49.990 <s>$119.990</s></span><ul><li>Caldera tradicional + condensación: 86 clases</li><li>Más de 50 manuales en PDF</li><li>Certificado y comunidad de técnicos</li></ul><a class="cpB" href="comprar/?curso=caldera">Comprar ambos cursos</a><span class="cpN">Precio de lanzamiento hasta el lunes 30 de noviembre</span></div>
+    <div class="cpC"><small>CURSO 2</small><b>Caldera de condensación</b><span class="cpP" data-cp="cond">$24.990 <s>$49.990</s></span><ul><li>13 clases: tecnología, funcionamiento y diagnóstico</li><li>Ideal si ya dominas la caldera tradicional</li><li>Certificado y comunidad</li></ul><a class="cpB sec" href="comprar/?curso=cald_cond">Comprar condensación</a></div>
   </div>
   <div class="cpAlt"><a href="https://wa.me/56993992990?text=Hola%2C%20quiero%20comprar%20Aprende%20Caldera%20por%20transferencia" target="_blank" rel="noopener">Pagar por transferencia</a> · <a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Caldera" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div>
   <div class="mkG"><span>🛡️</span><span><b>Garantía de 7 días:</b> si el curso no te sirve, te devolvemos tu dinero.</span></div>
@@ -1254,6 +1254,7 @@ section{background:transparent}
 .cpC.hi b,.cpC.hi .cpP{color:#fff}.cpC.hi small{color:#FF8A80}.cpC.hi li{color:#D5DAE0}.cpC.hi li:before{color:#5FD39A}
 .cpTag{position:absolute;top:-13px;left:24px;background:#D9342B;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.05em;border-radius:6px;padding:5px 10px}
 .cpN{text-align:center;font-size:12.5px;color:#AEB5BF}
+.cpUp{margin-top:12px!important;font-size:14.5px;color:#B42318!important;font-weight:500}.cpUp b{color:#B42318}
 .cpAlt{text-align:center;margin-top:18px;font-size:14px;color:#5B6470}.cpAlt a{color:#3A424D}
 </style>
 
@@ -1639,6 +1640,15 @@ body.amLock{overflow:hidden}
  const close=()=>{T.classList.remove('amOpen');document.body.classList.remove('amLock');};
  x.onclick=close;T.addEventListener('click',e=>{if(e.target===T)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
  document.querySelectorAll('[data-free-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();T.classList.add('amOpen');document.body.classList.add('amLock');T.scrollTop=0;},true));
+})();
+</script>
+<!-- CALDERA-POST --><script>
+(()=>{ if(Date.now()<new Date('2026-11-30T23:59:59-03:00').getTime()) return;
+  const P={trad:'$89.990',pack:'$119.990 <s>$139.980</s>',cond:'$49.990'};
+  document.querySelectorAll('[data-cp]').forEach(e=>{e.innerHTML=P[e.dataset.cp];});
+  document.querySelectorAll('.cpUp,.cpN').forEach(e=>e.remove());
+  document.querySelectorAll('.cpTag').forEach(e=>e.textContent='RECOMENDADO · AHORRAS $19.990');
+  const y=document.querySelector('#precio .eyebrow'); if(y) y.textContent='Precio';
 })();
 </script>
 </body>
