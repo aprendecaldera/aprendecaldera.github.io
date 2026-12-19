@@ -1075,7 +1075,23 @@ section{background:transparent}
 .mbar b,.mbar strong{color:#fff!important}
 @media(max-width:700px){.wa-float{width:52px!important;height:52px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#25D366!important;right:14px!important}.wa-float span{display:none!important}.wa-float::before{content:'';width:26px;height:26px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z'/%3E%3C/svg%3E")}.pxHG{padding-top:40px;padding-bottom:56px;gap:36px}.pxSub{font-size:17px}.pxSec{padding:64px 0 24px}.pxLink{flex-basis:100%;flex-direction:row;height:40px}.pxLink span{height:1px;width:auto;flex:1;min-height:0}.pxSG div{padding:18px 14px}.pxSG b{font-size:26px}}
 </style>
-</head>
+<style>
+/* IMPULSO-DIGITAL */
+#extras .extras.ex2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-left:auto;margin-right:auto;align-items:stretch}
+@media(max-width:760px){#extras .extras.ex2{grid-template-columns:1fr}}
+#extras .ex2 .xcard{position:relative}
+#extras .ex2 .xcard .xprice{margin-top:6px}
+#extras .ex2 .xcard .xnote{margin-top:auto;padding-top:10px}
+@media(max-width:760px){#extras .ex2 .xcard .btn{align-self:stretch;justify-content:center;text-align:center}}
+#extras .ex2 .xcard .btn{margin-top:6px}
+#extras .xic{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff1e6;color:var(--orange2,#c2410c);border:1px solid #fed7aa}
+#extras .xic svg{width:22px;height:22px}
+#extras .xlead{margin:2px 0 0;font-weight:700;color:var(--text);font-size:17px;line-height:1.35;padding-right:52px}
+#extras ul.xchk{list-style:none;padding-left:0;display:grid;gap:7px}
+#extras ul.xchk li{position:relative;padding-left:28px}
+#extras ul.xchk li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:99px;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+#extras .xnote{display:block;font-size:12.5px;color:var(--muted)}
+</style></head>
 <body>
 
 
@@ -1337,7 +1353,7 @@ section{background:transparent}
   <div class="wrap">
     <span class="eyebrow">Para llegar más lejos</span>
     <h2>Más opciones <em>para tu oficio</em></h2>
-    <div class="extras">
+    <div class="extras ex2">
       <article class="xcard best"><span class="tag">AHORRA</span><h3>Pack Caldera + Calefón</h3>
         <p>Las dos bibliotecas con una sola cuenta: calderas murales y calefones, con sus certificados y la comunidad.</p>
         <ul><li>Aprende Caldera: 86 videos + 59 manuales</li><li>Aprende Calefón: 101 videos + material extra</li><li>Comunidad de +200 técnicos</li></ul>
@@ -1350,11 +1366,20 @@ section{background:transparent}
         <div class="xprice launch-only">$29.990<s>$59.990</s><small>Precio especial</small></div>
         <div class="xprice after-launch">$59.990</div>
         <div class="xbtns"><a class="btn btn-ghost" href="https://aprendecalefon.github.io/" target="_blank" rel="noopener">Ver el curso ↗</a><a class="xlink" href="comprar/?curso=calefon">Comprar con Mercado Pago →</a></div></article>
-      <article class="xcard"><span class="tag" style="background:var(--card);color:var(--orange2);border:1px solid var(--line)">1 A 1</span><h3>Asesoría por videollamada</h3>
-        <p>Revisamos tu caso, tu equipo o cómo partir en el rubro, directo conmigo. Ideal si quieres ir más rápido.</p>
-        <ul><li>Videollamada por WhatsApp o Meet</li><li>Casos de fallas, herramientas o cómo cobrar</li><li>Puedes sumarla a tu compra</li></ul>
+      <article class="xcard xcard-impulso"><span class="xic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="tag" style="background:var(--card);color:var(--orange2);border:1px solid var(--line)">PUBLICIDAD PARA TÉCNICOS</span><h3>Impulso Digital</h3>
+        <p class="xlead">¿Sabes hacer bien tu trabajo, pero te faltan clientes?</p>
+        <p>Como técnico independiente, sé lo difícil que puede ser depender de las recomendaciones. Por eso, pongo a tu disposición las mismas estrategias publicitarias que utilizo en mi propio negocio.</p>
+        <ul class="xchk"><li>Publicidad profesional en Facebook e Instagram.</li><li>Promociona tus servicios en tu zona.</li><li>Recibe solicitudes de trabajo directamente en tu WhatsApp.</li><li>Yo gestiono la publicidad, tú te concentras en trabajar.</li></ul>
+        <small class="xnote">Servicio independiente, no incluido en el curso.</small>
         <div class="xprice" style="font-size:22px">Consulta el valor</div>
-        <a class="btn btn-ghost" href="https://wa.me/56993992990?text=Hola%2C%20me%20interesa%20una%20asesor%C3%ADa%201%20a%201" target="_blank" rel="noopener">Consultar asesoría →</a></article>
+        <a class="btn btn-ghost" href="https://wa.me/56993992990?text=%C2%A1Hola%2C%20Sebasti%C3%A1n%21%20%F0%9F%91%8B%20Me%20interesa%20Impulso%20Digital.%20Vi%20tu%20servicio%20en%20Aprende%20Caldera%20y%20me%20gustar%C3%ADa%20saber%20c%C3%B3mo%20puedo%20conseguir%20m%C3%A1s%20clientes%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero conseguir más clientes →</a></article>
+      <article class="xcard xcard-web"><span class="xic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 8.5h19"/><circle cx="5.5" cy="6.25" r=".6" fill="currentColor"/><circle cx="7.6" cy="6.25" r=".6" fill="currentColor"/><path d="M9.5 12.5l-2 1.75 2 1.75M14.5 12.5l2 1.75-2 1.75"/><path d="M8 21h8"/></svg></span><span class="tag" style="background:var(--card);color:var(--orange2);border:1px solid var(--line)">PRESENCIA DIGITAL</span><h3>Desarrollo Web</h3>
+        <p class="xlead">Dale a tu negocio la imagen profesional que merece.</p>
+        <p>Creamos una página web personalizada para tu negocio, donde tus clientes puedan conocer tus servicios, ver tus trabajos y contactarte directamente. Una herramienta para generar confianza y captar nuevas oportunidades las 24 horas del día.</p>
+        <ul class="xchk"><li>Diseño profesional y personalizado.</li><li>Adaptada a celulares y computadores.</li><li>Catálogo de servicios y galería de trabajos.</li><li>Integración directa con WhatsApp.</li><li>Preparada para campañas publicitarias.</li></ul>
+        <small class="xnote">Servicio independiente, no incluido en el curso.</small>
+        <div class="xprice" style="font-size:22px">Consulta el valor</div>
+        <a class="btn btn-ghost" href="https://wa.me/56993992990?text=%C2%A1Hola%2C%20Sebasti%C3%A1n%21%20%F0%9F%91%8B%20Me%20interesa%20el%20servicio%20de%20desarrollo%20web.%20Me%20gustar%C3%ADa%20tener%20una%20p%C3%A1gina%20profesional%20para%20mi%20negocio%20y%20conocer%20los%20valores." target="_blank" rel="noopener">Quiero mi página web →</a></article>
     </div>
   </div>
 </section>
