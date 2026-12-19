@@ -1091,7 +1091,17 @@ section{background:transparent}
 #extras ul.xchk li{position:relative;padding-left:28px}
 #extras ul.xchk li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:99px;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
 #extras .xnote{display:block;font-size:12.5px;color:var(--muted)}
-</style></head>
+</style><style>
+.pxPartners{display:flex;align-items:center;gap:.78em;color:#c9ced6;font:500 clamp(16px,1.65vw,21px)/1.2 Arial,sans-serif;flex-wrap:wrap}
+.pxPartners strong{display:inline-flex;align-items:center;gap:.38em;color:white;font:800 1em/1.2 Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.pxPartners img{width:1.35em;height:1.55em}
+.pxPartners svg{width:7.4em;height:auto}
+@media(max-width:540px){
+.pxPartners{font-size:clamp(13px,4.4vw,19px);gap:.48em;justify-content:center}
+.pxPartners span{flex-basis:100%;text-align:center;font-size:.85em}
+}
+</style>
+</head>
 <body>
 
 
@@ -1123,6 +1133,16 @@ section{background:transparent}
 <main id="inicio"><section class="pxHero" id="inicio">
   <div class="pxW pxHG">
     <div class="pxL">
+      <div class="pxPartners">
+        <strong><img src="assets/aprende-caldera-mark.svg" alt="">Aprende Caldera</strong> y
+        <svg viewBox="0 0 168 44" role="img" aria-label="ParaClima Academia Online" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="28" fill="white" font-family="Arial,sans-serif" font-size="28" letter-spacing="-1.25" textLength="126" lengthAdjust="spacingAndGlyphs">Para<tspan font-weight="800">Clima</tspan></text>
+          <text x="49" y="40" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1" fill="#ff5139">Academia Online</text>
+          <path fill="#ff4527" d="M149 1C151 13 130 17 133 30C136 45 159 47 166 31C158 39 139 36 140 26C141 18 154 12 149 1Z"/>
+          <path fill="#1689df" d="M155 8C156 16 141 22 144 29C149 39 164 23 155 8ZM162 17Q165 29 154 34Q172 34 162 17Z"/>
+        </svg>
+        <span>presentan.</span>
+      </div>
       <span class="pxPill">CURSO ONLINE · TRADICIONAL + CONDENSACIÓN</span>
       <h1>Repara calderas murales entendiendo <span class="pxA">cada código</span>.</h1>
       <p class="pxSub">Diagnostica, repara, mantiene y programa calderas tradicionales y de condensación, paso a paso y con equipos reales. Incluye más de 50 manuales de más de 10 marcas.</p>
