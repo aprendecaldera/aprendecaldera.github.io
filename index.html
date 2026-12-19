@@ -1131,7 +1131,8 @@ header a.pxPartners{display:flex;align-items:center;gap:.55em;white-space:nowrap
 </div>
 
 <header>
-  <div class="topbar">🔥 <span class="tb-long">Oferta: ambos cursos a </span><span style="white-space:nowrap"><b>$39.990</b> <s>$119.990</s></span><span class="tb-long"> · pago único</span></div>
+  <div class="topbar">🔥 <span class="tb-long">Oferta: ambos cursos a </span><span style="white-space:nowrap"><b>$39.990</b> <s>$119.990</s></span><span class="tb-long"> · pago único</span><span id="tbCd" hidden><span class="tb-long"> · termina en</span> ⏳ <b id="tbT"></b></span></div>
+<script>/* CONTADOR-BARRA */(function(){var F=new Date('2026-12-20T23:59:00-03:00').getTime(),C=document.getElementById('tbCd'),T=document.getElementById('tbT'),p=function(n){return(n<10?'0':'')+n};function u(){var r=F-Date.now();if(r<=0){C.hidden=true;return;}C.hidden=false;var s=Math.floor(r/1000),d=Math.floor(s/86400);T.textContent=(d?d+'d ':'')+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);setTimeout(u,1000);}if(C)u();})();</script>
   <div class="wrap">
     <a class="pxPartners" href="#inicio" aria-label="Aprende Caldera y ParaClima, inicio">
         <strong><img src="assets/aprende-caldera-mark.svg" alt="">Aprende Caldera</strong> y
