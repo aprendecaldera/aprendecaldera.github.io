@@ -807,6 +807,19 @@ footer.site a{color:#1d1d1f}
 /* barra de compra fija en computador también */
 .mbar{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:center;gap:24px;align-items:center;padding:10px 16px;background:#fffffff2;backdrop-filter:blur(14px);border-top:1px solid #e5e5ea;transform:translateY(110%);transition:transform .3s}
 .mbar.show{transform:none}
+.mbar:not(.show){pointer-events:none;visibility:hidden}
+@media(max-width:600px){
+  body .mbar{justify-content:space-between;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+  body .mbar b{display:block;font-size:20px;line-height:1.12;white-space:nowrap}
+  body .mbar b s{display:none}
+  body .mbar .mbar-sub{font-size:11px;line-height:1.22;margin-top:2px}
+  body .mbar .btn.btn-buy{flex:none;white-space:nowrap;font-size:14px;min-height:44px;line-height:1.2;padding:12px 14px}
+  body .wa-float{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:345px){
+  body .mbar .mbar-sub{display:none}
+  body .mbar .btn.btn-buy{padding-inline:10px}
+}
 .wa-float{bottom:84px!important}
 @media(max-width:900px){
   .pgrid,.learn .wrap{grid-template-columns:1fr;gap:24px}
@@ -1821,8 +1834,24 @@ if(onAuthStateChanged) onAuthStateChanged(auth, async u=>{
 })();
 </script>
 <script>
-(()=>{ const bar=document.querySelector('.mbar'), card=document.getElementById('comprar'); if(!bar||!card) return;
-  new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting && e[0].boundingClientRect.top<0),{threshold:0}).observe(card); })();
+(()=>{
+  const bar=document.querySelector('.mbar'), card=document.querySelector('.wireTop'), pricing=document.getElementById('precio');
+  if(!bar||!card||!pricing)return;
+  // Al comparar precios, deja solo los botones de cada plan.
+  let pending=false;
+  function refreshBar(){
+    pending=false;
+    const r=pricing.getBoundingClientRect();
+    const comparing=r.top<innerHeight&&r.bottom>0;
+    bar.classList.toggle('show',card.getBoundingClientRect().bottom<0&&!comparing);
+  }
+  function scheduleBar(){if(!pending){pending=true;requestAnimationFrame(refreshBar);}}
+  window.addEventListener('scroll',scheduleBar,{passive:true});
+  window.addEventListener('resize',scheduleBar);
+  window.addEventListener('pageshow',scheduleBar);
+  document.addEventListener('toggle',scheduleBar,true);
+  refreshBar();
+})();
 </script>
 <script>
 // Eventos del pixel
