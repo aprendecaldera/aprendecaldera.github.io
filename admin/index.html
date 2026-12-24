@@ -46,6 +46,9 @@ button.stat{cursor:pointer}button.stat:hover{border-color:#d9c9cf}
 .center{min-height:70vh;display:grid;place-items:center;text-align:center;padding:20px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:9}
 .empty{color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.check input{min-width:0;flex:1 1 220px;font-size:16px}.check button{flex:0 1 auto}.check :disabled{opacity:.65;cursor:wait}
+#segResult .u{grid-template-columns:minmax(0,1fr) auto}#segResult .badge{margin:0 6px 0 0}
+@media(max-width:640px){#segResult .u{grid-template-columns:minmax(0,1fr)}.check button{flex:1 1 auto}}
 @media(max-width:640px){.u{grid-template-columns:1fr}.acts{justify-items:start}.prow{justify-content:flex-start}.stats{grid-template-columns:1fr 1fr}.hd{padding-top:8px;padding-bottom:8px}}
 [hidden]{display:none!important}
 </style></head><body>
@@ -55,6 +58,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:#d9c9cf}
     <span class="sp"></span><a href="../aula/">Ver aula</a><a href="#" id="out" style="color:var(--muted)">Salir</a></div>
   <nav class="tabs" id="tabs" hidden>
     <button data-t="res" class="sel">Resumen</button>
+    <button data-t="seg">Seguimiento</button>
     <button data-t="act">Por activar<span class="n" id="nAct">0</span></button>
     <button data-t="alu">Alumnos<span class="n" id="nAlu">0</span></button>
     <button data-t="ven">Ventas<span class="n" id="nVen">0</span></button>
@@ -94,13 +98,25 @@ button.stat{cursor:pointer}button.stat:hover{border-color:#d9c9cf}
     <div class="stats" id="vStats"></div><div class="list" id="ventas"></div>
   </section>
 
+  <section data-p="seg" hidden>
+    <h2>Seguimiento</h2>
+    <p class="sub">Comprueba si corresponde dejar de ofrecerle el curso a una persona. El panel revisa pagos aprobados y accesos activos, incluidas las activaciones manuales. Elige Todos para ver ambas academias.</p>
+    <form id="segForm" class="bar-top check" autocomplete="off">
+      <input type="email" id="segMail" required aria-label="Correo exacto del alumno" placeholder="Correo exacto del alumno" autocapitalize="none" spellcheck="false">
+      <button class="btn off" id="segRun" type="submit">Comprobar</button>
+    </form>
+    <div id="segResult" class="list" aria-live="polite"></div>
+    <p class="note" style="margin-top:14px">En SendPulse, abre el chat correcto y ejecuta el flujo <b>Excluir comprador confirmado</b> de la academia correspondiente. También puedes pegar la etiqueta en el contacto. Si compró ambas, aplica las dos. Para entregas por Drive sin cuenta, confirma primero el abono.</p>
+  </section>
+
   <section data-p="pen" hidden>
-    <h2>Pagos sin terminar</h2><p class="sub">Personas que tocaron <b>Comprar</b> y llegaron a Mercado Pago, pero todavía no tienen ese curso activo. Escríbeles para ayudarlas a terminar la compra.</p>
+    <h2>Pagos sin terminar</h2><p class="sub">Se ocultan intentos con pago aprobado o acceso activo en la misma academia, incluso si el pack está parcialmente activo. Antes de abrir Gmail se vuelve a comprobar la cuenta. Si ya atendiste a la persona o pidió no recibir mensajes, no le escribas.</p>
+    <div class="bar-top check"><button class="btn ghost" id="penUpdate">Actualizar pagos</button></div>
     <div class="list" id="pend"></div>
   </section>
 
   <section data-p="lea" hidden>
-    <h2>Interesados</h2><p class="sub">Dejaron su WhatsApp para ver la clase gratis.</p>
+    <h2>Interesados</h2><p class="sub">Dejaron su WhatsApp para ver la clase gratis. El teléfono o el nombre por sí solos no acreditan una compra. Usa esta lista para responder consultas. Antes de cualquier seguimiento, verifica el correo en la pestaña Seguimiento.</p>
     <div class="list" id="leads"></div>
   </section>
 
@@ -136,7 +152,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';cle
 const pctOf=(u,k)=>u.prog[k]!=null?Math.min(100,Math.round(100*u.prog[k]/P[k].total)):null;
 
 /* ---------- navegación ---------- */
-function setTab(t){ TAB=t; document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('sel',b.dataset.t===t)); document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.p!==t); try{history.replaceState(null,'','#'+t);}catch(e){} scrollTo({top:0}); }
+function setTab(t){ TAB=t; if(t==='pen') loadPend(); if(t!=='seg'){ limpiarRevision(); $('segMail').value=''; } document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('sel',b.dataset.t===t)); document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.p!==t); try{history.replaceState(null,'','#'+t);}catch(e){} scrollTo({top:0}); }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 function setSite(s){ SITE=s; try{localStorage.setItem('adm_site',s);}catch(e){} document.querySelectorAll('#site button').forEach(b=>b.classList.toggle('sel',b.dataset.s===s)); drawAll(); }
 document.querySelectorAll('#site button').forEach(b=>b.onclick=()=>setSite(b.dataset.s));
@@ -153,25 +169,125 @@ async function load(){
 async function loadLeads(){ try{ const s=await getDocs(query(collection(db,'leads'),orderBy('createdAt','desc'),limit(300))); leads=s.docs.map(d=>d.data()); leads.err=false; }catch(e){ console.error(e); leads=[]; leads.err=true; } drawLeads(); drawSummary(); }
 async function loadVentas(){ try{ const s=await getDocs(query(collection(db,'payments'),orderBy('actualizado','desc'),limit(300))); ventas=s.docs.map(d=>({id:d.id,...d.data()})); ventas.err=false; }catch(e){ console.error(e); ventas=[]; ventas.err=true; } drawVentas(); drawSummary(); }
 async function loadRes(){ try{ const s=await getDocs(query(collection(db,'resenas'),limit(300))); resenas=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.aprobada-b.aprobada)||((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))); resenas.err=false; }catch(e){ console.error(e); resenas=[]; resenas.err=true; } drawRes(); drawSummary(); }
+/* ---------- exclusión de compradores ---------- */
+const limpiarEmail=v=>typeof v==='string'?v.trim().toLowerCase():'';
+const emailValido=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const academias=c=>['packcf','forzado'].includes(c)?['calefon']:['cldT','cldC'].includes(c)?['caldera']:cursoSites(c);
+const uidValido=id=>typeof id==='string' && id.trim()!=='' && id.trim()===id;
+function evaluarCompra({cuentas,pagos},x){
+  const uid=uidValido(x.uid)?x.uid:'';
+  const perfil=uid?cuentas.find(u=>u.id===uid):null;
+  const email=limpiarEmail(x.email||perfil?.email);
+  const correos=new Set([email,limpiarEmail(perfil?.email)].filter(emailValido));
+  const perfiles=cuentas.filter(u=>(uid&&u.id===uid)||correos.has(limpiarEmail(u.email)));
+  const ids=new Set(perfiles.map(u=>u.id).filter(uidValido));
+  if(uid) ids.add(uid);
+  const indica={calefon:new Set(),caldera:new Set()}, revisar=new Set();
+  const registrar=(sites,razon)=>sites.forEach(s=>indica[s].add(razon));
+  const marca=sites=>(sites.length?sites:['calefon','caldera']).forEach(s=>revisar.add(s));
+  const coincide=p=>(uidValido(p.uid)&&ids.has(p.uid))||correos.has(limpiarEmail(p.email))||correos.has(limpiarEmail(p.driveEmail));
+  for(const u of perfiles){
+    for(const [campo,site,label] of [['access','caldera','Caldera completo'],['cldT','caldera','Tradicional'],['cldC','caldera','Condensación'],['calefon','calefon','Calefón'],['forzado','calefon','Tiro forzado']]){
+      if(u[campo]===true) registrar([site],'Acceso activo · '+label);
+      else if(u[campo]!=null && u[campo]!==false) revisar.add(site);
+    }
+  }
+  for(const p of pagos){
+    if(!coincide(p)||p.curso==='prueba') continue;
+    const sites=academias(p.curso);
+    if(p.estado==='approved' && sites.length){
+      registrar(sites,'Pago aprobado · '+(NOM[p.curso]||p.curso));
+    }
+    if(!sites.length || p.revisar || !['approved','rejected','cancelled'].includes(p.estado) ||
+      (p.uid && ids.size && !ids.has(p.uid)) || (p.activado && p.estado!=='approved')) marca(sites);
+  }
+  if(!emailValido(email)||ids.size>1||correos.size>1) marca([]);
+  const sitios=academias(x.curso);
+  const excluir=sitios.some(s=>indica[s].size>0);
+  const apto=!!(perfil && emailValido(email) && limpiarEmail(perfil.email)===email &&
+    sitios.length && Object.hasOwn(CAMPOS,x.curso) && !excluir && !sitios.some(s=>revisar.has(s)) &&
+    !x.rec && !x.revisar && (!x.estado||['rejected','cancelled'].includes(x.estado)));
+  return {indica,revisar,excluir,apto,email};
+}
+/* ---------- fin de reglas ---------- */
+async function leerCompleto(nombre){
+  const {getDocsFromServer}=await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js');
+  const snap=await getDocsFromServer(collection(db,nombre));
+  if(snap.metadata.fromCache || snap.metadata.hasPendingWrites) throw Error('Lectura incompleta');
+  return snap.docs.map(d=>({...d.data(),id:d.id}));
+}
+async function baseSeguimiento(){
+  const [cuentas,pagos]=await Promise.all([leerCompleto('users'),leerCompleto('payments')]);
+  return {cuentas,pagos};
+}
+let operacion=0, revision=null, cargaPen=0, penLeido=false;
+function limpiarRevision(){
+  operacion++; revision=null;
+  $('segRun').disabled=false;
+  $('segResult').textContent='';
+}
+function mostrarRevision(){
+  if(!revision)return;
+  const {indica,revisar}=revision;
+  $('segResult').innerHTML=['calefon','caldera'].filter(s=>okSite([s])).map(s=>{
+    const datos=[...indica[s]], excluir=datos.length>0, duda=revisar.has(s);
+    const copiar=excluir&&!duda;
+    return '<div class="u"><div><div class="nm">'+(s==='calefon'?'Aprende Calefón':'Aprende Caldera')+'</div>'+
+      '<div class="meta"><span class="badge '+(copiar?'b-on':'b-off')+'">'+(copiar?'Excluir':excluir?'Excluir y revisar':'Revisar')+'</span>'+
+      (datos.length?datos.map(esc).join(' · '):'Sin compra confirmada con ese correo. Verifica transferencias y otros correos antes de contactar.')+
+      (duda?' Hay información pendiente o ambigua.':'')+'</div></div>'+
+      (copiar?'<div class="acts"><button class="btn ghost" data-tag="comprador_'+s+'">Copiar etiqueta</button><small>comprador_'+s+'</small></div>':'')+'</div>';
+  }).join('');
+  $('segResult').querySelectorAll('[data-tag]').forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.tag);toast('Etiqueta copiada');}
+    catch{prompt('Copia la etiqueta',b.dataset.tag);}
+  });
+}
+$('segMail').oninput=limpiarRevision;
+$('segForm').onsubmit=async e=>{
+  e.preventDefault(); limpiarRevision();
+  const op=operacion, email=limpiarEmail($('segMail').value);
+  if(!emailValido(email)){ $('segResult').textContent='Ingresa el correo completo del alumno.';return; }
+  $('segRun').disabled=true;
+  $('segResult').textContent='Comprobando accesos y pagos…';
+  try{
+    const base=await baseSeguimiento();
+    if(op!==operacion)return;
+    revision=evaluarCompra(base,{email}); mostrarRevision();
+  }catch{
+    if(op===operacion)$('segResult').textContent='Revisar antes de contactar. No se pudieron confirmar los datos.';
+  }finally{ if(op===operacion)$('segRun').disabled=false; }
+};
+const recordar=(rc,x)=>rc.some(r=>r.id===x.uid+'_'+x.curso || (typeof r.id==='string' && r.id.startsWith(x.uid+'_') && academias(r.id.slice(x.uid.length+1)).some(site=>academias(x.curso).includes(site))));
 async function loadPend(){
-  try{ const s=await getDocs(query(collection(db,'intentos'),orderBy('creado','desc'),limit(300)));
-    const us=await getDocs(query(collection(db,'users'),limit(1000))); const U={}; us.docs.forEach(d=>U[d.id]=d.data());
-    const RC=new Set(); try{ (await getDocs(collection(db,'recordatorios'))).docs.forEach(d=>RC.add(d.id)); }catch(e){}
-    const visto=new Set(), L=[];
-    s.docs.map(d=>d.data()).forEach(x=>{ const k=x.uid+'|'+x.curso; if(visto.has(k)||x.curso==='prueba') return; visto.add(k);
-      const u=U[x.uid]||{}; if((CAMPOS[x.curso]||[]).every(c=>u[c])) return; L.push({...x,name:u.name||'',rec:RC.has(x.uid+'_'+x.curso)}); });
-    pend=L; pend.err=false;
-  }catch(e){ console.error(e); pend=[]; pend.err=true; }
-  drawPend(); drawSummary(); }
-
+  const turno=++cargaPen;
+  penLeido=false; pend=[]; $('penUpdate').disabled=true; drawPend(); drawSummary();
+  try{
+    const [base,intentos,rc]=await Promise.all([baseSeguimiento(),leerCompleto('intentos'),leerCompleto('recordatorios').catch(()=>null)]);
+    if(turno!==cargaPen)return;
+    const visto=new Set();
+    for(const x of intentos.sort((a,b)=>(b.creado?.seconds||0)-(a.creado?.seconds||0))){
+      const k=JSON.stringify([x.uid||limpiarEmail(x.email)||x.id,x.curso]);
+      if(visto.has(k)||x.curso==='prueba')continue;
+      visto.add(k);
+      const rec=rc&&recordar(rc,x);
+      const resultado=evaluarCompra(base,{...x,rec});
+      if(resultado.excluir) continue;
+      const perfil=base.cuentas.find(u=>u.id===x.uid);
+      pend.push({...x,name:perfil?.name||'',email:resultado.email,rec,apto:!!rc&&resultado.apto});
+    }
+  }catch{if(turno===cargaPen){pend=[];pend.err=true;}}
+  finally{if(turno===cargaPen){penLeido=true; $('penUpdate').disabled=false; drawPend();drawSummary();}}
+}
+$('penUpdate').onclick=loadPend;
 /* ---------- dibujo ---------- */
-function drawAll(){ drawSummary(); drawUsers(); drawVentas(); drawPend(); drawLeads(); drawRes(); }
+function drawAll(){ drawSummary(); drawUsers(); drawVentas(); drawPend(); drawLeads(); drawRes(); mostrarRevision(); }
 const errMsg='<p class="empty">No se pudieron leer. Revisa que las reglas nuevas estén publicadas.</p>';
 function counts(){
   const waiting=users.filter(u=>!anyOn(u));
   const alu=users.filter(u=>anyOn(u)&&userOk(u));
   const V=ventas.filter(v=>okSite(cursoSites(v.curso)));
-  const Pn=pend.filter(x=>okSite(cursoSites(x.curso)));
+  const Pn=pend.filter(x=>okSite(academias(x.curso)));
   const wk=Date.now()-7*864e5;
   const Ld=leads.filter(x=>okSite([x.page==='calefon'?'calefon':'caldera']));
   const Ld7=Ld.filter(x=>x.createdAt&&x.createdAt.toDate&&x.createdAt.toDate().getTime()>=wk);
@@ -181,9 +297,9 @@ function counts(){
 function setN(id,n,hot){ const e=$(id); e.textContent=n; e.classList.toggle('hot',!!hot&&n>0); }
 function drawSummary(){
   const c=counts();
-  setN('nAct',c.waiting.length,true); setN('nAlu',c.alu.length); setN('nVen',c.V.filter(v=>v.estado==='approved').length); setN('nPen',c.Pn.length,true); setN('nLea',c.Ld7.length,true); setN('nRev',c.Rrev.length,true);
+  setN('nAct',c.waiting.length,true); setN('nAlu',c.alu.length); setN('nVen',c.V.filter(v=>v.estado==='approved').length); setN('nPen',penLeido&&!pend.err?c.Pn.length:'–',true); setN('nLea',c.Ld7.length,true); setN('nRev',c.Rrev.length,true);
   const card=(n,t,tab,warn)=>`<button class="stat${warn&&n>0?' warn':''}" data-go="${tab}"><b>${n}</b><span>${t}</span><span class="go">Ver →</span></button>`;
-  $('todo').innerHTML=card(c.waiting.length,'cuentas esperando activación','act',1)+card(c.Pn.length,'pagos sin terminar','pen',1)+card(c.Ld7.length,'interesados nuevos (últimos 7 días)','lea',1)+card(c.Rrev.length,'reseñas por revisar','rev',1);
+  $('todo').innerHTML=card(c.waiting.length,'cuentas esperando activación','act',1)+card(penLeido&&!pend.err?c.Pn.length:'Ver','pagos sin terminar','pen',1)+card(c.Ld7.length,'interesados nuevos (últimos 7 días)','lea',1)+card(c.Rrev.length,'reseñas por revisar','rev',1);
   const cal=users.filter(isCal).length, cld=users.filter(isCld).length;
   const t=users.filter(u=>u.cldT&&!u.access).length, co=users.filter(u=>u.cldC&&!u.access).length, full=users.filter(u=>u.access).length;
   let a='';
@@ -206,7 +322,18 @@ function prodRow(u,k){ const c=P[k], on=!!u[c.field];
     ${on?`<a class="btn ghost" href="${WA}${msg}" target="_blank" rel="noopener">Bienvenida</a>`:''}</div>`; }
 const prodKeys=u=>{ const ks=[]; if(u.access||!(u.cldT||u.cldC)) ks.push('caldera'); if(!u.access) ks.push('cldT','cldC'); ks.push('calefon'); return ks.filter(k=>SITE==='all'||P[k].site===SITE); };
 function chips(u){ return Object.keys(P).filter(k=>u[P[k].field]).map(k=>{ const p=pctOf(u,k); return `<span class="chip ${P[k].site==='calefon'?'cal':'cld'}">${P[k].label}${p!=null?' · '+p+'%':''}</span>`; }).join(''); }
-const who=u=>`<div class="nm">${esc(u.name||'(sin nombre)')}</div><div class="em">${esc(u.email)} <button class="lnk" data-copy="${esc(u.email)}">copiar</button></div>`;
+function comprobarEnPanel(email){
+  if(!emailValido(limpiarEmail(email))) return '';
+  return '<button type="button" class="lnk" data-comprobar="'+esc(email)+'">Ver seguimiento</button>';
+}
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('[data-comprobar]');
+  if(!b)return;
+  setTab('seg');
+  $('segMail').value=b.dataset.comprobar;
+  $('segForm').requestSubmit();
+});
+const who=u=>`<div class="nm">${esc(u.name||'(sin nombre)')}</div><div class="em">${esc(u.email)} <button class="lnk" data-copy="${esc(u.email)}">copiar</button> ${comprobarEnPanel(u.email)}</div>`;
 const OPEN=new Set();
 function drawUsers(){
   const q=$('q').value.trim().toLowerCase(), c=counts();
@@ -225,12 +352,12 @@ function wire(root){
 }
 async function setAccess(id,k,val,btn){ const c=P[k]; btn.disabled=true;
   try{ await updateDoc(doc(db,'users',id),val?{[c.field]:true,[c.at]:serverTimestamp()}:{[c.field]:false});
-    const u=users.find(x=>x.id===id); u[c.field]=val; if(val) OPEN.add(id); toast(val?c.label+' activado':'Acceso quitado'); drawSummary(); drawUsers();
+    const u=users.find(x=>x.id===id); u[c.field]=val; limpiarRevision(); cargaPen++; penLeido=false; pend=[]; if(val) OPEN.add(id); loadPend(); toast(val?c.label+' activado':'Acceso quitado'); drawSummary(); drawUsers();
     if(val){ try{ const { compartirAcceso } = await import('../js/firebase.js'); const r=await compartirAcceso(c.fn||(k==='calefon'?'calefon':'caldera'), id);
         toast(r.ok?c.label+' activado y Drive compartido ✓':'Activado, pero no se pudo compartir el Drive: compártelo a mano'); }
       catch(e){ console.error(e); toast('Activado. Comparte el Drive a mano (no se pudo automático)'); } } }
   catch(e){ console.error(e); toast('No se pudo guardar. Revisa las reglas de Firestore.'); btn.disabled=false; } }
-const ventaRow=v=>`<div class="u"><div><div class="nm">${esc(NOM[v.curso]||v.curso||'—')} · ${money(v.monto)}<span class="badge ${v.estado==='approved'?'b-on':'b-off'}">${EST[v.estado]||esc(v.estado||'')}</span>${v.revisar?'<span class="badge b-off">Revisar monto</span>':''}</div><div class="em">${esc(v.email||'')}</div><div class="meta">${fdate(v.actualizado)} · pago N° ${esc(v.id)} · ${esc(v.metodo||'')}${v.activado?' · curso activado automáticamente':''}${v.activado?(v.drive?' · Drive compartido ✓':' · <b style="color:#b45309">⚠ compartir Drive a mano con '+esc(v.driveEmail||v.email||'')+'</b>'):''}</div></div></div>`;
+const ventaRow=v=>`<div class="u"><div><div class="nm">${esc(NOM[v.curso]||v.curso||'—')} · ${money(v.monto)}<span class="badge ${v.estado==='approved'?'b-on':'b-off'}">${EST[v.estado]||esc(v.estado||'')}</span>${v.revisar?'<span class="badge b-off">Revisar monto</span>':''}</div><div class="em">${esc(v.email||'')} ${comprobarEnPanel(v.email)}</div><div class="meta">${fdate(v.actualizado)} · pago N° ${esc(v.id)} · ${esc(v.metodo||'')}${v.activado?' · curso activado automáticamente':''}${v.activado?(v.drive?' · Drive compartido ✓':' · <b style="color:#b45309">⚠ compartir Drive a mano con '+esc(v.driveEmail||v.email||'')+'</b>'):''}</div></div></div>`;
 function drawVentas(){
   if(ventas.err){ $('vStats').innerHTML=''; $('ventas').innerHTML=errMsg; return; }
   const V=counts().V, ok=V.filter(v=>v.estado==='approved'), total=ok.reduce((a,v)=>a+Number(v.monto||0),0), mes=new Date(); mes.setDate(1); mes.setHours(0,0,0,0);
@@ -239,20 +366,34 @@ function drawVentas(){
   $('ventas').innerHTML=V.length?V.map(ventaRow).join(''):'<p class="empty">Aún no hay ventas por la web.</p>';
 }
 function drawPend(){
-  if(pend.err){ $('pend').innerHTML=errMsg; return; }
+  if(!penLeido){ $('pend').textContent='Comprobando pagos y accesos…'; return; }
+  if(pend.err){ $('pend').innerHTML='<p class="empty">Revisar antes de contactar. No se pudieron comprobar las compras.</p>';return; }
   const L=counts().Pn;
-  $('pend').innerHTML=L.length?L.map(x=>{ const nom=(x.name||'').split(' ')[0]; const curso=NOM[x.curso]||x.curso;
-      const asunto=encodeURIComponent('Tu acceso a '+curso);
-      const cald=x.curso==='caldera'||x.curso==='pack'||String(x.curso).startsWith('cald_'); const web=cald?'https://aprendecaldera.github.io':'https://aprendecalefon.github.io'; const FIN_ADM=cald?['2026-12-06T00:00:00-03:00','sábado 5 de diciembre']:['2026-12-01T00:00:00-03:00','lunes 30 de noviembre'];
-      const cuerpo=encodeURIComponent(`Hola${nom?' '+nom:''}! Soy Sebastián, de ${curso} 👋\n\nVi que empezaste la compra pero no alcanzaste a terminarla. ¿Tuviste algún problema con el pago? Si quieres te ayudo por acá o por WhatsApp al +56 9 9399 2990.\n\nSi quieres terminarla, es acá:\n${web}/comprar/?curso=${x.curso}\n\n${new Date()<new Date(FIN_ADM[0])?'⏰ Ojo: el precio de lanzamiento ($'+Number(x.precio||0).toLocaleString('es-CL')+') es solo hasta este '+FIN_ADM[1]+'. Después sube.\n\n':''}Apenas se confirma el pago tienes acceso inmediato, y cuentas con 7 días de garantía: si el curso no te sirve, te devolvemos tu dinero.\n\nSaludos,\nSebastián`);
-      return `<div class="u"><div><div class="nm">${esc(x.name||'(sin nombre)')} · ${esc(curso)} · ${money(x.precio)}</div><div class="em">${esc(x.email||'')} <button class="lnk" data-copy="${esc(x.email||'')}">copiar</button></div><div class="meta">${fdate(x.creado)}${x.rec?' · 📧 recordatorio automático enviado':''}</div></div><div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(x.email||'')}&su=${asunto}&body=${cuerpo}">✉️ Escribir por Gmail</a></div></div>`; }).join(''):'<p class="empty">No hay pagos sin terminar. 🎉</p>';
-  wire($('pend'));
+  $('pend').innerHTML=L.length?L.map((x,i)=>`<div class="u"><div><div class="nm">${esc(x.name||'(sin nombre)')} · ${esc(NOM[x.curso]||x.curso)} · ${money(x.precio)}</div><div class="em">${esc(x.email)}</div><div class="meta">${fdate(x.creado)}${x.rec?' · Recordatorio ya enviado':''}</div></div><div class="acts">${x.apto?'<button class="btn ghost" data-gmail="'+i+'">Escribir por Gmail</button>':'<span class="badge b-off">Revisar antes de contactar</span>'}</div></div>`).join(''):'<p class="empty">Sin pagos por revisar para este filtro.</p>';
+  $('pend').querySelectorAll('[data-gmail]').forEach(b=>b.onclick=async()=>{
+    const x=L[Number(b.dataset.gmail)], turno=cargaPen;
+    const ventana=window.open('about:blank','_blank');
+    if(!ventana){toast('Permite las ventanas emergentes para abrir Gmail.');return;}
+    ventana.opener=null; b.disabled=true; b.textContent='Comprobando…';
+    try{
+      const [base,rc]=await Promise.all([baseSeguimiento(),leerCompleto('recordatorios')]);
+      const v=evaluarCompra(base,{...x,rec:recordar(rc,x)});
+      if(turno!==cargaPen||!b.isConnected||!v.apto)throw Error();
+      const curso=NOM[x.curso]||x.curso;
+      const cuerpo='Hola, soy Sebastián de '+curso+' 👋 ¿Te quedó alguna duda al intentar inscribirte? Si necesitas ayuda con el pago o el acceso, me puedes responder por acá.';
+      const params=new URLSearchParams({view:'cm',fs:'1',to:v.email,su:'Tu acceso a '+curso,body:cuerpo});
+      ventana.location.replace('https://mail.google.com/mail/?'+params);
+      b.textContent='Borrador abierto';
+    }catch{
+      ventana.close();x.apto=false;drawPend();toast('Revisa la compra antes de contactar.');
+    }
+  });
 }
 function drawLeads(){
   if(leads.err){ $('leads').innerHTML=errMsg; return; }
   const L=counts().Ld;
-  $('leads').innerHTML=L.length?L.map(x=>{ const ph=String(x.phone||'').replace(/[^\d]/g,''); const msg=encodeURIComponent(`Hola ${(x.name||'').split(' ')[0]}! Soy Seba de ${x.page==='calefon'?'Aprende Calefón':'Aprende Caldera'} 👋 ¿Alcanzaste a ver la clase gratis? Si tienes alguna duda del curso te ayudo por acá.`);
-      return `<div class="u"><div><div class="nm">${esc(x.name)}</div><div class="em">+${esc(ph)} · ${x.page==='calefon'?'Calefón':'Caldera'}</div><div class="meta">${fdate(x.createdAt)} · vio: ${esc(x.lesson||'')}</div></div><div class="acts"><div class="prow"><a class="btn on" href="https://wa.me/${ph}?text=${msg}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div></div>`; }).join(''):'<p class="empty">Aún no hay interesados.</p>';
+  $('leads').innerHTML=L.length?L.map(x=>{ const ph=String(x.phone||'').replace(/[^\d]/g,'');
+      return `<div class="u"><div><div class="nm">${esc(x.name)}</div><div class="em">+${esc(ph)} · ${x.page==='calefon'?'Calefón':'Caldera'}</div><div class="meta">${fdate(x.createdAt)} · vio: ${esc(x.lesson||'')} · Compra sin verificar</div></div><div class="acts"><div class="prow"><a class="btn ghost" href="https://wa.me/${ph}" target="_blank" rel="noopener">Responder consulta</a></div></div></div>`; }).join(''):'<p class="empty">Aún no hay interesados.</p>';
 }
 function drawRes(){
   if(resenas.err){ $('res').innerHTML=errMsg; return; }
@@ -262,7 +403,7 @@ function drawRes(){
   $('res').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await updateDoc(doc(db,'resenas',b.dataset.r),{aprobada:b.dataset.v==='1'}); toast(b.dataset.v==='1'?'Reseña publicada':'Reseña oculta'); loadRes(); }catch(e){ console.error(e); toast('No se pudo guardar'); b.disabled=false; } });
   $('res').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Borrar esta reseña?')) return; try{ const { deleteDoc } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'); await deleteDoc(doc(db,'resenas',b.dataset.del)); toast('Reseña borrada'); loadRes(); }catch(e){ console.error(e); toast('No se pudo borrar'); } });
 }
-$('q').oninput=drawUsers; $('reload').onclick=()=>{ load(); loadVentas(); loadPend(); loadLeads(); loadRes(); };
+$('q').oninput=drawUsers; $('reload').onclick=()=>{ load(); loadVentas(); loadLeads(); loadRes(); loadPend(); };
 $('out').onclick=async e=>{e.preventDefault();await signOut(auth);location.href='../';};
 onAuthStateChanged(auth,async u=>{
   if(!u){ location.replace('../cuenta/?next=/admin/'); return; }
@@ -270,8 +411,9 @@ onAuthStateChanged(auth,async u=>{
   if(!isAdmin(u)){ $('deny').hidden=false; $('denyTxt').textContent='Iniciaste sesión como '+u.email+'.'; return; }
   $('app').hidden=false; $('tabs').hidden=false;
   document.querySelectorAll('#site button').forEach(b=>b.classList.toggle('sel',b.dataset.s===SITE));
-  const h=location.hash.slice(1); if(document.querySelector(`#tabs button[data-t="${h}"]`)) setTab(h);
-  loadVentas(); loadPend(); loadLeads(); loadRes();
+  const h=location.hash.slice(1); if([...$('tabs').querySelectorAll('button')].some(b=>b.dataset.t===h)) setTab(h);
+  loadVentas(); loadLeads(); loadRes();
+  if(TAB!=='pen') loadPend();
   try{ await load(); }catch(e){ console.error(e); $('list').innerHTML=errMsg; }
 });
 </script>
