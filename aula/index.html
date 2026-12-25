@@ -107,6 +107,14 @@ h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif!important;letter-spacing
 .player{border-radius:14px!important;overflow:hidden}
 .card,.side,.lesson-list,.box,.aside{border-radius:14px!important}
 .crumb,.meta,.lmeta{font-family:'JetBrains Mono',monospace!important;letter-spacing:.04em}
+.servicios-alumno{border-top:1px solid #e3e6ea;margin-top:16px;text-align:left;font-size:14px}
+.servicios-alumno summary{cursor:pointer;padding:12px 0 5px;font-weight:600}
+.servicios-alumno p{font-size:13px;color:#5b6470;margin:5px 0}
+.servicios-alumno a{display:block;padding:11px 0;color:#9e2923;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.guias-alumno{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid #f4d3cb;background:#fff8f6}
+.guias-alumno a{font-weight:700;color:#9e2923;text-decoration:none}
+.guias-alumno a:hover{text-decoration:underline}
+.guias-alumno p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 </style>
 </head><body>
 <div class="gate" id="gate"><div class="card"><div class="spin"></div><p style="margin-top:14px">Cargando tu aula…</p></div></div>
@@ -130,9 +138,19 @@ h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif!important;letter-spacing
       <button class="btn pri" id="next">Siguiente →</button>
       <a class="btn" id="open" target="_blank" rel="noopener">Abrir en Drive ↗</a>
     </div>
+    <div class="guias-alumno" id="guiasAlumno" hidden>
+      <a href="../guias-pack.html">Abrir las 3 guías del pack →</a>
+      <p>Elige tus herramientas, prepara un presupuesto y busca tus primeros clientes.</p>
+    </div>
     <div class="certs" id="certs"><h3>🎓 Tus certificados</h3><div id="certRows"></div></div>
     <div class="certs comm"><h3>💬 Comunidad de técnicos</h3><p style="margin:4px 0 10px;color:var(--muted);font-size:14px">Únete al grupo privado de WhatsApp para consultar tus casos con otros técnicos.</p><a class="btn pri" href="https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366;color:#04210f">Unirme a la comunidad</a></div>
     <div class="tip">🔐 <b>¿Te sale “Necesitas acceso” o no carga?</b> Inicia sesión en Google con el <b>mismo Gmail de tu cuenta</b>, o toca <b>“Abrir en Drive”</b>. Si sigue sin funcionar, escríbenos con el botón de Ayuda.</div>
+    <details class="servicios-alumno" id="serviciosAlumno" hidden>
+      <summary>¿Buscas más clientes para tu negocio?</summary>
+      <p>Son servicios de Sebastián. Se cotizan por separado en WhatsApp.</p>
+      <a href="https://wa.me/56993992990?text=%C2%A1Hola%2C%20Sebasti%C3%A1n%21%20%F0%9F%91%8B%20Me%20interesa%20Impulso%20Digital.%20Vi%20tu%20servicio%20en%20Aprende%20Caldera%20y%20me%20gustar%C3%ADa%20saber%20c%C3%B3mo%20puedo%20conseguir%20m%C3%A1s%20clientes%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Impulso Digital · Publicidad en tu zona ↗</a>
+      <a href="https://wa.me/56993992990?text=%C2%A1Hola%2C%20Sebasti%C3%A1n%21%20%F0%9F%91%8B%20Me%20interesa%20el%20servicio%20de%20desarrollo%20web.%20Me%20gustar%C3%ADa%20tener%20una%20p%C3%A1gina%20profesional%20para%20mi%20negocio%20y%20conocer%20los%20valores." target="_blank" rel="noopener noreferrer">Desarrollo web · Muestra tus trabajos ↗</a>
+    </details>
   </section>
   <aside class="side">
     <div class="side-h"><b id="sname"></b><span id="stxt"></span><div class="bar"><i id="sbar" style="width:0"></i></div></div>
@@ -242,6 +260,8 @@ onAuthStateChanged(auth, async u=>{
     certs=remote.certs||{};
     seen=new Set([...(remote.seen||[]),...store.get('ac_seen_'+u.uid,[])]);
     if(seen.size!==(remote.seen||[]).length) saveSeen();
+    $('guiasAlumno').hidden=!(window.__okSec(0) && window.__okSec(1));
+    $('serviciosAlumno').hidden=false;
     $('gate').hidden=true; start();
   }catch(e){ console.error(e); gate('<h2>No pudimos cargar tu aula</h2><p>Revisa tu conexión y recarga la página. Si sigue igual, escríbenos.</p><a class="btn pri" href="">Recargar</a>'); }
 });
