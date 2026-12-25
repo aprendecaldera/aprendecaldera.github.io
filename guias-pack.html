@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#092c37">
+<title>Guías de terreno | Aprende Caldera</title>
+<style>
+:root{--ink:#092c37;--deep:#061f29;--milk:#faf8f1;--line:#d5dfda;--soft:#edf3ef;--muted:#45616a;--accent:#ff9849;--rust:#a94108;--white:#fff}
+*{box-sizing:border-box}
+body{background:var(--milk);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:18ch}
+h2{font-size:clamp(1.85rem,4vw,3rem)}
+h3{font-size:1.25rem;margin-bottom:.75rem}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #1985c7;outline-offset:4px}
+.wrap{width:min(1100px,92%);margin:auto}
+header,footer,.total{background:var(--ink);color:var(--milk)}
+.bar,.actions,.spread,.tag{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.bar,.spread{justify-content:space-between}
+.bar{padding-block:1.15rem;font-size:.93rem}
+.brand{font-weight:850;text-decoration:none;display:flex;align-items:center;gap:.65rem}
+.brand svg{color:var(--accent)}
+.hero{padding-block:clamp(2rem,6vw,4.5rem);border-top:1px solid #34505a;display:grid;gap:2rem;grid-template-columns:1.5fr 1fr;align-items:end}
+.kicker,.tag{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
+.kicker{color:var(--accent)}
+.intro{color:#dbe7e6;font-size:1.08rem;margin-bottom:1.25rem}
+button,.btn{appearance:none;cursor:pointer;font:inherit;font-weight:750;font-size:.94rem;line-height:1.25;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;min-height:44px;padding:.7rem 1.05rem;border-radius:.65rem;background:var(--accent);color:var(--deep);border:1px solid transparent}
+.outline{background:transparent;color:inherit;border-color:#99abae}
+button:hover,.btn:hover{background:#ffd1a8;color:var(--deep)}
+nav{background:var(--deep);color:var(--milk)}
+nav .wrap,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav a{padding:1.05rem .35rem;text-decoration:none;font-weight:700}
+nav a:hover{text-decoration:underline}
+nav b{color:var(--accent);margin-right:.65rem}
+.note,small,.small{font-size:.91rem;color:var(--muted)}
+.note{margin-top:1.25rem}
+section{padding-block:clamp(2.75rem,6vw,5rem);scroll-margin-top:.6rem}
+section+section{border-top:2px solid var(--line)}
+.tag{color:var(--rust)}
+.tag:before{content:"";width:2.2rem;height:3px;background:var(--accent)}
+.lead{max-width:72ch;margin:1rem 0 1.65rem;color:var(--muted);font-size:1.06rem}
+.three,.two,.fields{gap:1rem}
+.two,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.total{border-radius:1rem;padding:clamp(1.1rem,2.5vw,1.7rem);min-width:0}
+.card{background:var(--white);border:1px solid var(--line)}
+.card p+p,.card p+ul,.card p+label{margin-top:.8rem}
+.marker{display:inline-block;margin-bottom:1rem;font-size:.8rem;letter-spacing:.06em;color:var(--rust);font-weight:800;text-transform:uppercase}
+.mt{margin-top:1rem}
+.space{margin-top:2rem}
+.hint{background:#ffebd6;border-left:4px solid var(--accent);padding:1.1rem 1.3rem;border-radius:0 .6rem .6rem 0}
+ul,ol{padding-left:1.3rem}
+li+li{margin-top:.7rem}
+li::marker{color:var(--rust);font-weight:800}
+.list label{display:flex;gap:.7rem;padding:.8rem 0;align-items:flex-start;cursor:pointer;border-top:1px solid var(--line)}
+input[type=checkbox]{flex:none;width:1.22rem;height:1.22rem;margin:.2rem 0 0;accent-color:var(--ink)}
+input:checked+span{color:var(--muted);text-decoration:line-through}
+.field{display:block;font-size:.89rem;font-weight:700}
+input:not([type=checkbox]),textarea{display:block;width:100%;border:1px solid #829999;border-radius:.5rem;color:var(--ink);background:#fff;padding:.65rem;font:400 1rem/1.5 system-ui,sans-serif;margin-top:.35rem}
+textarea{resize:vertical}
+input:invalid{border-color:#b03a19}
+.total{display:flex;flex-direction:column;justify-content:center}
+.total output{font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.045em;font-weight:850;line-height:1.15;color:var(--accent)}
+.total p,.total dt{color:#deebe9}
+dl{margin:1.2rem 0}
+dl div{display:flex;gap:.7rem;justify-content:space-between;padding:.65rem 0;border-top:1px solid #40606a}
+dd{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}
+.sheet{background:var(--soft);border-radius:.75rem;padding:1.2rem;white-space:pre-wrap;user-select:text}
+blockquote{margin-bottom:1rem}
+.copyrow{margin-top:1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.copyrow span{font-size:.9rem;color:var(--muted)}
+.template{display:flex;flex-direction:column}
+.template .copyrow{margin-top:auto}
+footer{padding:1.5rem 0}
+.print-only{display:none}
+@media(max-width:820px){
+ .hero,.three,.two{grid-template-columns:1fr}
+ .hero{gap:1rem}
+ nav a{font-size:.9rem;text-align:center}
+ nav b{display:block;margin:0}
+ .fields{gap:.8rem}
+}
+@media(max-width:480px){
+ .fields{grid-template-columns:1fr}
+ nav .wrap{display:flex;flex-direction:column}
+ nav a{text-align:left;padding:.7rem 0}
+ nav b{display:inline;margin-right:.8rem}
+ .actions{gap:.5rem}
+ .actions>*{flex:1}
+}
+@media print{
+ @page{margin:14mm}
+ *{color:#111!important;background:white!important;box-shadow:none!important}
+ body{font-size:10pt;line-height:1.35}
+ .wrap{width:100%}
+ .hero,section,.bar{display:block;padding:5pt 0}
+ .hero .intro,.bar>a:not(.brand),button,.actions,.copyrow,nav,footer,.note,.screen-only,.brand svg,textarea{display:none!important}
+ .print-only{display:block;white-space:pre-wrap}
+ h1,h2{font-size:19pt}
+ h3{font-size:13pt}
+ h1,h2,h3,.tag,.lead{break-after:avoid}
+ .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .two,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .three,.two,.fields{gap:6pt}
+ .hint,.card,.total,.sheet{padding:8pt;border:1px solid #bbb}
+ .card,.hint,.total,.list label,li{break-inside:avoid}
+ .list label{padding:4pt 0}
+ .lead,.mt,.space,.tag,.kicker{margin:7pt 0}
+ section+section{break-before:page}
+ .total output{font-size:21pt}
+ .field,small,.small{font-size:9pt}
+ input:not([type=checkbox]){font-size:10pt;padding:2pt;border:none}
+}
+</style>
+</head>
+<body id="inicio">
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="./"><svg width="29" height="32" viewBox="0 0 30 32" fill="none" aria-hidden="true"><path d="M4 2h22v28H4zM9 2v28M14 9h8M14 14h6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Aprende Caldera</a>
+  <a href="./aula/">Ir al aula →</a>
+ </div>
+ <div class="wrap hero">
+  <div><p class="kicker">Pack Aprende Caldera</p><h1>Guías de terreno</h1></div>
+  <div>
+   <p class="intro">Prepara tu bolso, calcula cuánto cobrar y organiza tus primeras visitas.</p>
+   <div class="actions">
+    <button type="button" id="imprimir">Imprimir / PDF</button>
+    <a class="btn outline" download="guias-pack.html" href="guias-pack.html">Descargar guías</a>
+   </div>
+  </div>
+ </div>
+</header>
+<nav aria-label="Índice de guías"><div class="wrap">
+ <a href="#herramientas"><b>01</b>Herramientas</a>
+ <a href="#presupuestos"><b>02</b>Presupuestos</a>
+ <a href="#clientes"><b>03</b>Primeros clientes</a>
+</div></nav>
+<main class="wrap">
+ <p class="note">Tus anotaciones y cálculos se quedan en esta pestaña. Antes de cerrarla, usa Imprimir / PDF para conservarlos. La descarga HTML incluye las tres guías en blanco para usarlas sin conexión.</p>
+ <noscript>Activa JavaScript para calcular y copiar. También puedes usar la fórmula y seleccionar los textos manualmente.</noscript>
+ <section id="herramientas">
+  <p class="tag">Guía 01</p>
+  <h2>Arma tu bolso por etapas</h2>
+  <p class="lead">Parte por el servicio que ya puedes ofrecer. Anota qué necesitas para esa visita, qué tienes y qué te conviene pedir prestado antes de hacer una compra grande.</p>
+  <div class="three">
+   <article class="card">
+    <span class="marker">Primera compra</span>
+    <h3>Orden y registro</h3>
+    <p>Elige un bolso con base firme, cierres resistentes y divisiones. Prueba si puedes transportarlo con una mano y encontrar cada cosa sin vaciarlo.</p>
+    <p>Suma linterna, huincha de medir, libreta, marcador y bolsas rotulables. Revisa lo que ya tienes en casa.</p>
+   </article>
+   <article class="card">
+    <span class="marker">Según el servicio</span>
+    <h3>Herramientas manuales</h3>
+    <p>Haz una lista de las medidas que exige tu trabajo antes de elegir llaves, dados, alicates o destornilladores. Compara ajuste, comodidad del mango y disponibilidad de recambios.</p>
+    <p>Prefiere un juego pequeño que uses completo. Anota qué faltó al volver de cada visita.</p>
+   </article>
+   <article class="card">
+    <span class="marker">Al aumentar la demanda</span>
+    <h3>Equipo especializado</h3>
+    <p>Para instrumentos de medición, considera capacitación, compatibilidad, calibración y soporte. Compara el costo de compra y mantención con el arriendo para trabajos ocasionales.</p>
+    <p>Reserva espacio para repuestos de uso frecuente cuando tengas un registro real de consumo.</p>
+   </article>
+  </div>
+  <p class="hint mt"><strong>Antes de aceptar una visita,</strong> confirma que está dentro de tu formación y autorizaciones. Define las protecciones que requiere el trabajo desde el primer día. Si te falta equipo o preparación, deriva la solicitud a un profesional habilitado.</p>
+  <div class="two mt">
+   <div class="card list" id="bolso">
+    <div class="spread"><h3>Antes de salir</h3><strong id="avance" aria-live="polite"></strong></div>
+    <label><input type="checkbox"><span>Comuna, dirección, horario y contacto confirmados.</span></label>
+    <label><input type="checkbox"><span>Tipo de equipo, marca, modelo y motivo de consulta anotados.</span></label>
+    <label><input type="checkbox"><span>Alcance, valor de la visita y forma de pago aceptados por escrito.</span></label>
+    <label><input type="checkbox"><span>Protecciones y herramientas requeridas, completas y en buen estado.</span></label>
+    <label><input type="checkbox"><span>Linterna, teléfono cargado, libreta y marcador.</span></label>
+    <label><input type="checkbox"><span>Protector de superficie, paños, bolsas y artículos de limpieza.</span></label>
+    <label><input type="checkbox"><span>Materiales aprobados, comprobantes y presupuesto a mano.</span></label>
+    <button class="outline" id="reiniciar" type="button">Desmarcar lista</button>
+   </div>
+   <div class="card">
+    <h3>Control de inventario</h3>
+    <p>Al terminar, compara el contenido del bolso con tu lista. Separa lo deteriorado. Si un artículo se agota a menudo, fija el mínimo que necesitas para la siguiente visita.</p>
+    <p class="small">Ejemplo · Paños lavables · 2 disponibles · mínimo 4 · reponer 2 antes del viernes.</p>
+    <label class="field" for="inventario">Artículo · cantidad · mínimo · próxima acción</label>
+    <textarea id="inventario" rows="7" placeholder="Un artículo por línea"></textarea>
+    <div class="print-only" id="inventario-papel"></div>
+    <div class="copyrow"><button class="outline" type="button" data-copiar="inventario">Copiar inventario</button><span role="status"></span></div>
+   </div>
+  </div>
+ </section>
+ <section id="presupuestos">
+  <p class="tag">Guía 02</p>
+  <h2>¿Cuánto cobrar por una visita?</h2>
+  <p class="lead">Incluye el tiempo que dedicas a comprar y trasladarte. El combustible y el estacionamiento se suman aparte. Usa tus costos reales para reemplazar este ejemplo ficticio en pesos chilenos.</p>
+  <div class="two">
+   <div class="card">
+    <h3>Calculadora de costos</h3>
+    <p class="small">Valores ilustrativos en CLP, sin tarifas oficiales ni cálculo de impuestos. Ingresa pesos enteros sin puntos.</p>
+    <div class="fields mt" id="costos">
+     <label class="field">Minutos en terreno<input type="number" id="visita" value="90" min="0" max="100000" required inputmode="numeric"></label>
+     <label class="field">Minutos de viaje y compras<input type="number" id="viaje" value="30" min="0" max="100000" required inputmode="numeric"></label>
+     <label class="field">Costo de tu hora ($)<input type="number" id="hora" value="10000" min="0" max="100000000" required inputmode="numeric"></label>
+     <label class="field">Traslado ida y vuelta ($)<input type="number" id="traslado" value="4000" min="0" max="100000000" required inputmode="numeric"></label>
+     <label class="field">Repuestos e insumos ($)<input type="number" id="insumos" value="12000" min="0" max="100000000" required inputmode="numeric"></label>
+     <label class="field">Otros costos por visita ($)<input type="number" id="otros" value="2000" min="0" max="100000000" required inputmode="numeric"></label>
+     <label class="field">Margen objetivo (0 a 90 %)<input type="number" id="margen" value="20" min="0" max="90" required inputmode="numeric"></label>
+    </div>
+    <button class="outline mt" id="ejemplo" type="button">Restaurar ejemplo</button>
+   </div>
+   <div class="total">
+    <p id="precio-titulo">Precio de referencia en CLP</p>
+    <output id="precio" aria-labelledby="precio-titulo" aria-live="polite">—</output>
+    <dl>
+     <div><dt>Tiempo total</dt><dd id="tiempo">—</dd></div>
+     <div><dt>Valor de tu trabajo</dt><dd id="trabajo">—</dd></div>
+     <div><dt>Gastos y materiales</dt><dd id="gastos">—</dd></div>
+     <div><dt>Costo total</dt><dd id="costo">—</dd></div>
+     <div><dt>Excedente estimado</dt><dd id="saldo">—</dd></div>
+    </dl>
+    <p id="estado">Se redondea hacia arriba al siguiente múltiplo de $500.</p>
+   </div>
+  </div>
+  <div class="two mt">
+   <div class="card">
+    <h3>Calcula el costo de tu hora</h3>
+    <p>Divide la remuneración mensual que quieres asignarte por las horas que podrás dedicar a trabajos cobrados. Por ejemplo, $800.000 divididos por 80 horas dan $10.000 por hora.</p>
+    <p>Reparte gastos fijos como telefonía y reposición de herramientas entre las visitas previstas. Inclúyelos en «Otros costos» una sola vez.</p>
+   </div>
+   <div class="card">
+    <h3>De lo facturado a lo que queda</h3>
+    <p>Para obtener un margen del 20 % sobre la venta, divide el costo por 0,80. En general, divide por 1 menos el porcentaje expresado como decimal.</p>
+    <p>En el ejemplo cobras $47.500. Reservas $18.000 para gastos y $20.000 para tu trabajo. Quedan $9.500 antes de impuestos y gastos imprevistos.</p>
+   </div>
+  </div>
+  <article class="card mt">
+   <h3>Presupuesto para enviar por WhatsApp</h3>
+   <p>Completa el alcance y revisa el monto final antes de enviarlo. La plantilla usa el cálculo de arriba, salvo que indiques un total acordado. Si la visita se descuenta de la reparación, acláralo en las condiciones.</p>
+   <div class="fields mt" id="condiciones">
+    <label class="field">Servicio y comuna<input id="servicio" placeholder="Ej. Visita de evaluación en Maipú"></label>
+    <label class="field">Qué incluye<input id="incluye" placeholder="Ej. Traslado, evaluación y presupuesto"></label>
+    <label class="field">Qué queda fuera<input id="excluye" placeholder="Ej. Repuestos y reparación posterior"></label>
+    <label class="field">Condiciones y forma de pago<input id="pago" placeholder="Ej. Transferencia al finalizar la visita"></label>
+    <label class="field">Vigencia de la oferta<input id="vigencia" placeholder="Ej. Hasta el viernes 15 de enero"></label>
+    <label class="field">Total final en CLP, opcional<input id="final" type="number" min="1" max="100000000000" inputmode="numeric" placeholder="Usar precio de referencia"></label>
+   </div>
+   <p class="small mt">Verifica los impuestos y cargos que correspondan. El total final manual se mantiene aunque cambies los costos. Borra ese campo para volver al cálculo.</p>
+   <div class="sheet mt" id="presupuesto"></div>
+   <div class="copyrow"><button type="button" data-copiar="presupuesto">Copiar presupuesto</button><span role="status"></span></div>
+  </article>
+  <p class="hint mt"><strong>Antes de comprar repuestos,</strong> envía el modelo, el valor del suministro y los costos de gestión que hayas acordado. Espera la aprobación escrita del total. Si cambia el alcance, detente y cotiza la diferencia. Al cobrar, entrega el detalle y el comprobante correspondiente.</p>
+ </section>
+ <section id="clientes">
+  <p class="tag">Guía 03</p>
+  <h2>Consigue tus primeras visitas</h2>
+  <p class="lead">Ofrece un servicio concreto en comunas que puedas atender. Elige dos horarios disponibles y deja claro qué recibirá el cliente al terminar.</p>
+  <div class="two">
+   <article class="card">
+    <h3>Plan de siete días</h3>
+    <ol>
+     <li><strong>Define tu oferta.</strong> Escribe en una línea qué haces, para quién y en qué zona.</li>
+     <li><strong>Prepara tu perfil.</strong> Actualiza el nombre, horario, comuna y una foto propia en WhatsApp.</li>
+     <li><strong>Publica un estado.</strong> Muestra disponibilidad y explica qué incluye la visita.</li>
+     <li><strong>Busca un grupo local.</strong> Revisa sus reglas y publica solo si permite ofrecer servicios.</li>
+     <li><strong>Contacta a un colega.</strong> Propón recibir derivaciones dentro de tu especialidad. Pídele que comparta tu contacto.</li>
+     <li><strong>Retoma presupuestos.</strong> Escribe a quienes te dieron permiso, en la fecha acordada.</li>
+     <li><strong>Revisa resultados.</strong> Identifica qué canal generó trabajos pagados y cuánto quedó después de cubrir los costos.</li>
+    </ol>
+   </article>
+   <article class="card">
+    <h3>De la consulta a la agenda</h3>
+    <p>Lee primero lo que ya te contaron. Pregunta solo lo necesario para decidir si puedes atender el servicio. Si te consultan el precio, explica de inmediato cuánto vale la visita y qué incluye.</p>
+    <p>Cuando aprueben el presupuesto, confirma día, franja horaria, comuna y forma de pago. Pide la dirección exacta por privado.</p>
+    <p><strong>Registra cada oportunidad</strong> con un alias, origen, estado, fecha de próxima acción y permiso de contacto. Evita publicar fotos de domicilios o datos de clientes sin su autorización.</p>
+    <p class="small">Ejemplo · C01 · recomendación · presupuesto enviado · autorizó retomar el jueves · pendiente.</p>
+    <p>Si varias consultas se detienen al cotizar, revisa primero si explicaste bien el alcance, los cobros adicionales y el siguiente paso.</p>
+   </article>
+  </div>
+  <h3 class="space">Mensajes listos para adaptar</h3>
+  <p>Reemplaza los campos entre corchetes antes de enviar. El botón copia el texto al portapapeles.</p>
+  <div class="two mt">
+   <article class="card template">
+    <span class="marker">Estado o grupo local</span>
+    <blockquote id="publicacion">¿Necesitas [servicio] en [comuna]? Soy [nombre]. Esta semana tengo disponibilidad [días y horarios]. La visita incluye [alcance] y cuesta $[valor]. Escríbeme por interno con la marca del equipo y lo que te ocurre para ver si puedo ayudarte.</blockquote>
+    <div class="copyrow"><button class="outline" type="button" data-copiar="publicacion">Copiar publicación</button><span role="status"></span></div>
+   </article>
+   <article class="card template">
+    <span class="marker">Propuesta de horario</span>
+    <blockquote id="agenda">Hola, [nombre]. En [comuna] la visita cuesta $[valor] e incluye [alcance]. Si hace falta algo adicional, te paso el valor para que lo apruebes antes de avanzar. Tengo disponible [opción 1] o [opción 2]. ¿Qué horario te acomoda?</blockquote>
+    <div class="copyrow"><button class="outline" type="button" data-copiar="agenda">Copiar propuesta</button><span role="status"></span></div>
+   </article>
+   <article class="card template">
+    <span class="marker">Seguimiento acordado</span>
+    <blockquote id="seguimiento">Hola, [nombre]. Como quedamos, te escribo por el presupuesto de [servicio]. ¿Te quedó alguna duda sobre lo que incluye o prefieres que coordinemos una fecha? Si ya lo resolviste, cierro la solicitud por acá.</blockquote>
+    <div class="copyrow"><button class="outline" type="button" data-copiar="seguimiento">Copiar seguimiento</button><span role="status"></span></div>
+   </article>
+   <article class="card template">
+    <span class="marker">Después de la visita</span>
+    <blockquote id="recomendacion">Gracias por recibirme, [nombre]. ¿Cómo te resultó el servicio? Si quedaste conforme y conoces a alguien en [zona] que necesite [servicio], te agradecería que le compartieras mi contacto.</blockquote>
+    <div class="copyrow"><button class="outline" type="button" data-copiar="recomendacion">Copiar recomendación</button><span role="status"></span></div>
+   </article>
+  </div>
+  <p class="hint mt"><strong>Pide permiso antes de retomar.</strong> «¿Te parece que te escriba el jueves para saber si quieres agendar?». Si acepta, registra la fecha y envía un solo recordatorio. Si declina, ya contrató o deja de responder, cierra el seguimiento.</p>
+ </section>
+</main>
+<footer><div class="wrap bar"><strong>Aprende Caldera</strong><div class="actions"><a href="#inicio">Volver arriba ↑</a><a href="./">Portada</a><a href="./aula/">Ir al aula →</a></div></div></footer>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const texto = (id, valor) => { el(id).textContent = valor; };
+  const moneda = valor => '$' + valor.toLocaleString('es-CL');
+  const checks = [...document.querySelectorAll('#bolso input')];
+  const costos = [...document.querySelectorAll('#costos input')];
+  function lista() {
+    texto('avance', checks.filter(item => item.checked).length + ' de ' + checks.length);
+  }
+  el('bolso').addEventListener('change', lista);
+  el('reiniciar').addEventListener('click', () => {
+    checks.forEach(item => { item.checked = false; });
+    lista();
+  });
+  el('imprimir').addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint', () => {
+    texto('inventario-papel', el('inventario').value || '\n\n\n\n\n\n');
+  });
+  function calcular() {
+    const valido = costos.every(campo => campo.validity.valid);
+    const [visita, viaje, hora, traslado, insumos, otros, margen] = costos.map(campo => campo.valueAsNumber);
+    const minutos = visita + viaje;
+    const trabajo = Math.ceil(minutos * hora / 60);
+    const gastos = traslado + insumos + otros;
+    const costo = trabajo + gastos;
+    const precio = valido && costo > 0 ? Math.ceil(costo * 100 / ((100 - margen) * 500)) * 500 : 0;
+    texto('tiempo', valido ? Math.floor(minutos / 60) + ' h ' + minutos % 60 + ' min' : '—');
+    for (const [clave, valor] of Object.entries({trabajo,gastos,costo,precio,saldo:precio-costo})) {
+      texto(clave, valido ? moneda(valor) : '—');
+    }
+    texto('estado', !valido ? 'Completa todos los campos con números enteros válidos. El margen va de 0 a 90 %.' :
+      !precio ? 'Ingresa algún costo para calcular el precio.' : 'Precio redondeado hacia arriba en tramos de $500. El excedente ya considera el valor de tu trabajo.');
+    const manual = el('final');
+    const total = manual.value === '' ? precio : manual.valueAsNumber;
+    const campo = (id, pista) => el(id).value.trim() || '[' + pista + ']';
+    const listo = manual.validity.valid && total > 0;
+    texto('presupuesto', listo ? [
+      'Presupuesto · ' + campo('servicio','servicio y comuna'),
+      'Incluye ' + campo('incluye','alcance del servicio') + '.',
+      'Queda fuera del presupuesto ' + campo('excluye','detalle de exclusiones') + '.',
+      'Total a pagar · ' + moneda(total) + ' CLP',
+      'Pago · ' + campo('pago','condiciones y forma de pago'),
+      'Vigencia · ' + campo('vigencia','fecha límite'),
+      '', 'Cualquier trabajo adicional se cotiza y se aprueba por separado. ¿Me confirmas si aceptas el presupuesto para coordinar la visita?'
+    ].join('\n') : 'Revisa los valores para generar un presupuesto con un total válido.');
+    const boton = document.querySelector('[data-copiar="presupuesto"]');
+    boton.disabled = !listo;
+    boton.nextElementSibling.textContent = '';
+  }
+  el('costos').addEventListener('input', calcular);
+  el('condiciones').addEventListener('input', calcular);
+  el('ejemplo').addEventListener('click', () => {
+    costos.forEach(campo => { campo.value = campo.defaultValue; });
+    el('final').value = '';
+    calcular();
+  });
+  lista();
+  calcular();
+  document.querySelectorAll('[data-copiar]').forEach(boton => {
+    const fuente = el(boton.dataset.copiar);
+    const aviso = boton.nextElementSibling;
+    boton.addEventListener('click', async () => {
+      const contenido = (fuente.value ?? fuente.textContent).trim();
+      if (!contenido) { aviso.textContent = 'Primero anota un artículo.'; return; }
+      try {
+        await navigator.clipboard.writeText(contenido);
+        aviso.textContent = 'Texto copiado.';
+      } catch {
+        if (fuente.select) fuente.select();
+        else {
+          const rango = document.createRange();
+          rango.selectNodeContents(fuente);
+          const seleccion = window.getSelection();
+          seleccion.removeAllRanges();
+          seleccion.addRange(rango);
+        }
+        aviso.textContent = 'Texto seleccionado. Usa la opción Copiar de tu dispositivo.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
