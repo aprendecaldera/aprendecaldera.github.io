@@ -14,6 +14,10 @@ h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}p{color:var(--mut);margin
 .btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:14px;border-radius:999px;font-weight:700;text-decoration:none;margin-top:10px}
 .pri{background:var(--a);color:#fff}.wa{background:#25d366;color:#04210f}.sec{border:1px solid #d2d2d7;color:var(--ink)}
 small{display:block;color:var(--mut);margin-top:16px;font-size:13px}[hidden]{display:none!important}
+.servicios-alumno{border-top:1px solid #e3e6ea;margin-top:16px;text-align:left;font-size:14px}
+.servicios-alumno summary{cursor:pointer;padding:12px 0 5px;font-weight:600}
+.servicios-alumno p{font-size:13px;color:#5b6470;margin:5px 0}
+.servicios-alumno a{display:block;padding:11px 0;color:#9e2923;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style><script src="../js/pixel.js"></script></head>
 <body><div class="card">
   <div class="logo"><img src="../assets/aprende-caldera-mark.svg" alt="">Aprende Caldera</div>
@@ -21,9 +25,16 @@ small{display:block;color:var(--mut);margin-top:16px;font-size:13px}[hidden]{dis
   <div id="listo" hidden>
     <div class="ok">✓</div>
     <h1>¡Listo, tu acceso está activo!</h1>
-    <p>Ya puedes ver todas las clases. Te recomiendo unirte también a la comunidad de técnicos.</p>
+    <p>Ya puedes ver las clases de tu compra. Te recomiendo unirte también a la comunidad de técnicos.</p>
     <a class="btn pri" href="../aula/">Entrar a mi aula →</a>
     <a class="btn wa" href="https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9" target="_blank" rel="noopener">Unirme a la comunidad de WhatsApp</a>
+    <a class="btn sec" id="guiasAlumno" href="../guias-pack.html" hidden>Abrir las 3 guías del pack →</a>
+    <details class="servicios-alumno" id="serviciosAlumno" hidden>
+      <summary>¿Buscas más clientes para tu negocio?</summary>
+      <p>Son servicios de Sebastián. Se cotizan por separado en WhatsApp.</p>
+      <a href="https://wa.me/56993992990?text=%C2%A1Hola%2C%20Sebasti%C3%A1n%21%20%F0%9F%91%8B%20Me%20interesa%20Impulso%20Digital.%20Vi%20tu%20servicio%20en%20Aprende%20Caldera%20y%20me%20gustar%C3%ADa%20saber%20c%C3%B3mo%20puedo%20conseguir%20m%C3%A1s%20clientes%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Impulso Digital · Publicidad en tu zona ↗</a>
+      <a href="https://wa.me/56993992990?text=%C2%A1Hola%2C%20Sebasti%C3%A1n%21%20%F0%9F%91%8B%20Me%20interesa%20el%20servicio%20de%20desarrollo%20web.%20Me%20gustar%C3%ADa%20tener%20una%20p%C3%A1gina%20profesional%20para%20mi%20negocio%20y%20conocer%20los%20valores." target="_blank" rel="noopener noreferrer">Desarrollo web · Muestra tus trabajos ↗</a>
+    </details>
   </div>
   <div id="lento" hidden>
     <p>Tu pago está en proceso. Apenas Mercado Pago lo confirme, tu curso se activa solo. Si en unos minutos no se activa, escríbeme y lo reviso al tiro.</p>
@@ -56,7 +67,10 @@ onAuthStateChanged(auth, u => {
   if (!u) { $("esp").hidden = true; $("sesion").hidden = false; return; }
   onSnapshot(doc(db, "users", u.uid), s => {
     const d = s.data() || {};
-    if (prod.c.every(c => d[c] || (d.access && ["cldT", "cldC"].includes(c)))) { clearTimeout(lento); $("esp").hidden = true; $("lento").hidden = true; $("listo").hidden = false; }
+    if (prod.c.every(c => d[c] || (d.access && ["cldT", "cldC"].includes(c)))) { clearTimeout(lento); $("esp").hidden = true; $("lento").hidden = true; $("listo").hidden = false;
+      $("guiasAlumno").hidden = !(d.access || (d.cldT && d.cldC));
+      $("serviciosAlumno").hidden = !(d.access || d.cldT || d.cldC);
+    }
   }, e => console.warn(e));
 });
 </script></body></html>
