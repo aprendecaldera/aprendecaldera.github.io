@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Ventas de las academias · OMNIA</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f7f7;color:#162b39;font:16px/1.55 system-ui;margin:0;padding:clamp(16px,6vw,72px)}main{max-width:585px;margin:auto;padding:clamp(22px,6vw,42px);background:white;border:1px solid #dae6e3;border-radius:20px}h1{line-height:1.16;letter-spacing:-1px}p{color:#476073}b{color:#08786a;letter-spacing:2px}button,a{border:none;border-radius:9px;background:#087b69;color:white;text-decoration:none;font:600 15px system-ui;padding:13px;cursor:pointer;display:inline-block;margin:4px 5px 4px 0}textarea{width:100%;height:98px}small{display:block;color:#5a6b78;margin-top:18px}[hidden]{display:none!important}
+</style></head>
+<body><main><b>OMNIA</b><h1>Ventas de las academias</h1>
+<p id="info" role="status">Verificando tu acceso al administrador…</p>
+<a id="login" hidden href="../cuenta/?next=/admin/omnia.html">Ingresar al administrador</a>
+<div hidden id="ok"><p>Solo se comparten referencias anónimas, academia, estado, fecha y monto con tu panel. Los nombres, correos y teléfonos quedan fuera.</p>
+<button id="send" hidden>Pasar al panel</button><button id="copy">Copiar para OMNIA</button>
+<textarea id="out" readonly hidden aria-label="Resumen de pagos"></textarea><small id="help">En OMNIA, abre Conexiones y pega el resumen de las academias.</small></div>
+<small>Solo lectura · Aprende Calefón y Aprende Caldera</small></main>
+<script type="module">
+import {auth,db,collection,isAdmin,onAuthStateChanged} from "../js/firebase.js";
+import {getDocsFromServer} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const panel="https://omnia-control-seba-lagos.lallavedelexito-acce.chatgpt.site";
+const $=s=>document.getElementById(s);
+let payload=null,request="",epoch=0;
+const stamp=t=>t?.toDate instanceof Function ? new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(t.toDate()):"";
+const key=async id=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aprendecaldera:payments:"+id)))).map(n=>n.toString(16).padStart(2,"0")).join("");
+function enable(){if(request&&payload&&opener&&!opener.closed)$("send").hidden=false}
+window.addEventListener("message",e=>{
+ if(e.origin!==panel||e.source!==opener||!opener||e.data?.type!=="omnia:ready"||!/^[-a-z0-9]{36}$/.test(e.data.nonce))return;
+ request=e.data.nonce;enable();
+});
+if(opener)opener.postMessage({type:"omnia:hello"},panel);
+$("send").onclick=()=>{
+ if(request&&payload&&isAdmin(auth.currentUser)&&opener&&!opener.closed){
+  opener.postMessage({type:"omnia:ventas",nonce:request,payload},panel);
+  $("help").textContent="Vuelve a OMNIA para revisar y confirmar los importes.";
+ }
+};
+$("copy").onclick=async()=>{
+ if(!payload||!isAdmin(auth.currentUser))return;
+ try{await navigator.clipboard.writeText(JSON.stringify(payload));$("help").textContent="Resumen copiado. Pégalo en Conexiones de OMNIA."}
+ catch{$("out").hidden=false;$("out").value=JSON.stringify(payload);$("out").select();$("help").textContent="Copia el texto seleccionado y pégalo en Conexiones de OMNIA."}
+};
+onAuthStateChanged(auth,async user=>{
+ const ticket=++epoch;
+ payload=null;$("out").value="";$("ok").hidden=true;$("send").hidden=true;
+ $("login").hidden=isAdmin(user);
+ if(!isAdmin(user)){$("info").textContent="Abre este enlace con el perfil administrador de Academia del Éxito.";return}
+ try{
+  const snap=await getDocsFromServer(collection(db,"payments"));
+  if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)throw Error();
+  const rows=await Promise.all(snap.docs.map(async doc=>{
+   const p=doc.data(),id=await key(doc.id);
+   const biz=["calefon","forzado","packcf"].includes(p.curso)?0:["caldera","cldT","cldC"].includes(p.curso)||String(p.curso||"").startsWith("cald_")?1:-1;
+   const amount=Number(p.monto),date=stamp(p.actualizado);
+   const state=p.curso==="prueba"?"omit":p.estado==="approved"? (biz<0||p.revisar||!Number.isSafeInteger(amount)||amount<=0||!date?"review":"approved"):["refunded","cancelled","charged_back","rejected"].includes(p.estado)?"void":"omit";
+   return state==="approved"?{id,state,biz,amount,date}:{id,state};
+  }));
+  if(ticket!==epoch||auth.currentUser?.uid!==user.uid)return;
+  const approved=rows.filter(r=>r.state==="approved");
+  payload={source:"aprendecaldera",version:1,rows};
+  $("info").textContent=approved.length+" pagos aprobados por $"+approved.reduce((a,r)=>a+r.amount,0).toLocaleString("es-CL")+". Pendientes de revisión o packs mixtos sin repartir, "+rows.filter(r=>r.state==="review").length+". Se usa la fecha de actualización del administrador.";
+  $("ok").hidden=false;enable();
+ }catch{if(ticket===epoch)$("info").textContent="No se pudo comprobar la colección completa. Vuelve a cargar esta página."}
+});
+</script></body></html>
