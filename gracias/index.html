@@ -26,6 +26,7 @@ small{display:block;color:var(--mut);margin-top:16px;font-size:13px}[hidden]{dis
     <div class="ok">✓</div>
     <h1>¡Listo, tu acceso está activo!</h1>
     <p>Ya puedes ver las clases de tu compra. Te recomiendo unirte también a la comunidad de técnicos.</p>
+    <p id="cdStart" hidden></p>
     <a class="btn pri" href="../aula/">Entrar a mi aula →</a>
     <a class="btn wa" href="https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9" target="_blank" rel="noopener">Unirme a la comunidad de WhatsApp</a>
     <a class="btn sec" id="guiasAlumno" href="../guias-pack.html" hidden>Abrir las 3 guías del pack →</a>
@@ -68,6 +69,12 @@ onAuthStateChanged(auth, u => {
   onSnapshot(doc(db, "users", u.uid), s => {
     const d = s.data() || {};
     if (prod.c.every(c => d[c] || (d.access && ["cldT", "cldC"].includes(c)))) { clearTimeout(lento); $("esp").hidden = true; $("lento").hidden = true; $("listo").hidden = false;
+      const firstLesson = ["cald_cond", "cald_upc"].includes(curso) ? "Introducción a la condensación"
+        : ["caldera", "cald_trad", "cald_upt", "pack"].includes(curso) ? "Lógica de funcionamiento" : "";
+      if (firstLesson) {
+        $("cdStart").textContent = "En el aula, te recomiendo partir por la clase «" + firstLesson + "».";
+        $("cdStart").hidden = false;
+      }
       $("guiasAlumno").hidden = !(d.access || (d.cldT && d.cldC));
       $("serviciosAlumno").hidden = !(d.access || d.cldT || d.cldC);
     }
