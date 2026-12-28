@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/caldera-avance.jpg" as="image" fetchpriority="high">
 <script src="js/pixel.js"></script>
 <style>
 :root{--paper:#f7f6f2;--card:#fff;--text:#151b21;--line:#dedfdb;--muted:#515963;--orange:#e64723;--orange2:#b63012;--head:'Plus Jakarta Sans',Inter,Arial,sans-serif;--body:Inter,system-ui,sans-serif}
@@ -377,9 +378,12 @@ h1{font-size:clamp(34px,8.9vw,46px);margin:12px 0}
 .trust{justify-content:space-between;font-size:11px}
 .mbar .btn{font-size:13px}
 }
-</style></head>
+</style>
+<link rel="stylesheet" href="assets/estudio-caldera.css">
+<script defer src="assets/estudio-caldera.js"></script>
+</head>
 <body>
-<header id="inicio">
+<div id="inicio"></div><header class="topBar">
 <div class="shell head">
     <a class="pxPartners" href="#inicio" aria-label="Aprende Caldera y ParaClima, inicio">
         <strong><img src="assets/aprende-caldera-mark.svg" alt="">Aprende Caldera</strong> y
@@ -388,30 +392,49 @@ h1{font-size:clamp(34px,8.9vw,46px);margin:12px 0}
           <path fill="#ff4527" d="M149 1C151 13 130 17 133 30C136 45 159 47 166 31C158 39 139 36 140 26C141 18 154 12 149 1Z"/>
           <path fill="#1689df" d="M155 8C156 16 141 22 144 29C149 39 164 23 155 8ZM162 17Q165 29 154 34Q172 34 162 17Z"/>
         </svg>
-        <span>presentan.</span>
+
       </a>
-<nav aria-label="Navegación principal"><a href="#planes">Temario</a><a href="#por-dentro">Clases gratis</a><a href="#precio">Precios</a><a href="cuenta/?next=/%23temario" id="navLogin">Ingresar</a></nav>
+<nav aria-label="Navegación principal"><a href="#por-dentro">Clases gratis</a><a href="#planes">Temario</a><a href="#precio">Precios</a><a href="cuenta/?next=/%23temario" id="navLogin">Ingresar</a><a id="join" href="#precio">Inscribirme</a></nav>
 </div></header>
 <main>
-<section class="stage">
+<section class="stage" aria-labelledby="cdH">
+<div class="rays" aria-hidden="true"><svg viewBox="0 0 1050 580" fill="none" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gradLine"><stop stop-color="#286acd" stop-opacity="0"/><stop offset=".45" stop-color="#22acfa"/><stop offset=".76" stop-color="#66dafa"/><stop offset="1" stop-color="#fd8139"/></linearGradient></defs><g stroke="url(#gradLine)" stroke-width=".8"><path d="M-10 426C 325 600 510 -182 757 78 S 965 468 1130 85"/><path d="M-10 433C 325 593 510 -175 757 82 S 965 456 1130 97"/><path d="M-10 440C 325 586 510 -168 757 86 S 965 444 1130 109"/><path d="M-10 447C 325 579 510 -161 757 90 S 965 432 1130 121"/><path d="M-10 454C 325 572 510 -154 757 94 S 965 420 1130 133"/><path d="M-10 461C 325 565 510 -147 757 98 S 965 408 1130 145"/><path d="M-10 468C 325 558 510 -140 757 102 S 965 396 1130 157"/><path d="M-10 475C 325 551 510 -133 757 106 S 965 384 1130 169"/><path d="M-10 482C 325 544 510 -126 757 110 S 965 372 1130 181"/><path d="M-10 489C 325 537 510 -119 757 114 S 965 360 1130 193"/><path d="M-10 496C 325 530 510 -112 757 118 S 965 348 1130 205"/><path d="M-10 503C 325 523 510 -105 757 122 S 965 336 1130 217"/><path d="M-10 510C 325 516 510 -98 757 126 S 965 324 1130 229"/><path d="M-10 517C 325 509 510 -91 757 130 S 965 312 1130 241"/><path d="M-10 524C 325 502 510 -84 757 134 S 965 300 1130 253"/><path d="M-10 531C 325 495 510 -77 757 138 S 965 288 1130 265"/><path d="M-10 538C 325 488 510 -70 757 142 S 965 276 1130 277"/><path d="M-10 545C 325 481 510 -63 757 146 S 965 264 1130 289"/><path d="M-10 552C 325 474 510 -56 757 150 S 965 252 1130 301"/><path d="M-10 559C 325 467 510 -49 757 154 S 965 240 1130 313"/><path d="M-10 566C 325 460 510 -42 757 158 S 965 228 1130 325"/></g></svg></div>
 <div class="shell pitch">
 <div class="pitchText">
-<div class="kicker">2 cursos online · Tradicional + Condensación</div>
-<h1>Aprende a reparar <span>calderas murales</span></h1>
-<p class="lead">Aprende desde cero a medir con tester, diagnosticar fallas y hacer mantenciones en equipos reales. Amplía los servicios que ofreces a tus clientes.</p>
-<div class="deal"><strong>$39.990</strong><span>CLP por los dos cursos<br><b>Pago único · Acceso permanente</b></span></div>
-<div class="actions"><a class="btn primary" href="comprar/?curso=caldera">Quiero ambos cursos <span aria-hidden="true">→</span></a><a class="btn outline" href="#por-dentro"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 2l13 7-13 7z"/></svg>Probar clases gratis</a></div>
-<div class="trust">7 días de garantía <span>·</span> <a class="wireLink wireTop" data-plan="caldera" href="https://wa.me/56993992990?text=Hola%2C%20Sebasti%C3%A1n.%20Quiero%20comprar%20ambos%20cursos%20de%20Aprende%20Caldera%20(Tradicional%20y%20Condensaci%C3%B3n)%20por%20%2439.990%20CLP.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%20y%20las%20opciones%20de%20acceso%20al%20aula%20o%20por%20Google%20Drive%3F" target="_blank" rel="noopener noreferrer">Transferir por WhatsApp</a></div>
+ <div class="kicker">2 cursos online · Tradicional y condensación</div>
+ <h1 id="cdH">Aprende a diagnosticar y reparar <span>calderas.</span></h1>
+ <p class="lead">Interpreta códigos de error, aprende a medir con tester y reconoce fallas en calderas murales reales.</p>
+ <div class="deal"><strong>$39.990</strong><span>CLP por los dos cursos<br><b>Solo $5.000 más que Tradicional</b></span></div>
+ <div class="actions"><a class="btn primary" href="#precio">Quiero ambos cursos</a><a class="btn outline" href="#por-dentro"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8q0-2 1.9-.9l14 8.2q1.5.9 0 1.8l-14 8.2q-1.9 1.1-1.9-.9z"/></svg> Ver 11 clases gratis</a></div>
+ <div class="trust">Pago único <span>·</span> Acceso permanente <span>·</span> 7 días de garantía</div>
+ <div class="cdWire"><a class="wireLink wireTop" data-plan="caldera" href="https://wa.me/56993992990?text=Hola%2C%20Sebasti%C3%A1n.%20Quiero%20comprar%20ambos%20cursos%20de%20Aprende%20Caldera%20(Tradicional%20y%20Condensaci%C3%B3n)%20por%20%2439.990%20CLP.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%20y%20las%20opciones%20de%20acceso%20al%20aula%20o%20por%20Google%20Drive%3F" target="_blank" rel="noopener noreferrer">Transferencia por WhatsApp ↗</a></div>
 </div>
-<a class="showcase" href="#por-dentro" aria-label="Conoce el aula, las clases y los manuales">
-<div class="laptop"><img src="assets/aula-desk.jpg" alt="Aula de Aprende Caldera con una clase sobre componentes de una caldera mural" fetchpriority="high" width="1600" height="860"></div>
-<div class="mobile"><img src="assets/aula-mob.jpg" alt="Vista de la clase en el celular" width="780" height="1600"></div>
-<div class="books"><img src="assets/curso-tradicional.jpg" alt="Caldera tradicional"><img src="assets/curso-condensacion.jpg" alt="Caldera de condensación"></div>
-<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>59 manuales PDF</div>
-</a>
+<div class="cinema">
+ <div class="stacked">
+  <div class="screen">
+   <video id="trailer" muted playsinline loop preload="metadata" poster="assets/caldera-avance.jpg" src="assets/caldera-avance.mp4" aria-hidden="true"></video>
+   <img class="backup" src="assets/caldera-avance.jpg" width="854" height="480" alt="" aria-hidden="true">
+   <button type="button" id="motion" aria-label="Pausar efectos" title="Pausar efectos"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path stroke="currentColor" stroke-width="3" d="M5 2v12M11 2v12"/></svg></button>
+   <div class="counter"><i></i><span id="shot">01</span> / 03</div>
+   <button type="button" class="filmPlay" aria-label="Ver presentación de los dos cursos"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8q0-2 1.9-.9l14 8.2q1.5.9 0 1.8l-14 8.2q-1.9 1.1-1.9-.9z"/></svg></span><span><small>Avance del curso</small><b id="legend">Componentes de la caldera</b></span></button>
+   <div class="chapters" role="group" aria-label="Escena del avance"><button type="button" aria-label="Componentes de la caldera" aria-pressed="true"><span></span></button><button type="button" aria-label="Mediciones con tester" aria-pressed="false"><span></span></button><button type="button" aria-label="Caldera de condensación" aria-pressed="false"><span></span></button></div>
+  </div>
+ </div>
+ <a href="#caso" class="toCase"><span>Err</span> ¿Qué revisarías primero? <b>Probar el caso ↓</b></a>
 </div>
-<div class="shell facts"><div><strong>86</strong> clases en video</div><div><strong>7 h 04</strong> de formación</div><div><strong>59</strong> manuales PDF</div><div><strong>2</strong> certificados verificables</div></div>
+</div>
+<div class="shell facts">
+<a href="#planes"><strong>86</strong> clases en video</a><a href="#planes"><strong>7 h 04</strong> de formación</a>
+<button type="button" data-pane="2"><strong>59</strong> manuales PDF</button><button type="button" data-pane="4"><strong>2</strong> certificados verificables</button>
+</div>
 </section>
+<dialog id="filmModal" aria-label="Presentación de la academia"><form method="dialog"><button type="submit">Cerrar ×</button></form><video playsinline controls preload="none" poster="assets/presentacion-caldera.jpg"></video></dialog>
+<section class="shell route block" id="ruta" aria-labelledby="routeTitle">
+<div><div class="kicker">Tu primera clase</div><h2 id="routeTitle">¿Por dónde empezar?</h2>
+<div class="profiles" role="group" aria-label="Elige tu experiencia"><button type="button" aria-pressed="true">Parto desde cero</button><button type="button" aria-pressed="false">Ya reparo calefones</button><button type="button" aria-pressed="false">Ya trabajo con calderas</button></div></div>
+<div class="pathways" aria-live="polite">
+<article ><small>Tradicional · Clase gratis</small><h3>Entiende cómo funciona una caldera.</h3><p>Conoce la secuencia de funcionamiento antes de estudiar cada componente.</p><a href="#clase-logica-de-funcionamiento" data-sample="1_RZRhh4cHvqn5bWh13bgh4bxyUYhvR1W" data-free-go><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8q0-2 1.9-.9l14 8.2q1.5.9 0 1.8l-14 8.2q-1.9 1.1-1.9-.9z"/></svg>Lógica de funcionamiento · 4:28</a></article><article hidden><small>Diagnóstico · Clase gratis</small><h3>Lleva tu experiencia a las calderas.</h3><p>Aprovecha lo que ya sabes de mediciones y observa cómo se estudia una falla con una cámara térmica.</p><a href="#clase-diagnostico-termico-con-camara-parte-1" data-sample="1siY88wsptaiJ_FasZZ-yNjpwbHQFFV2X" data-free-go><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8q0-2 1.9-.9l14 8.2q1.5.9 0 1.8l-14 8.2q-1.9 1.1-1.9-.9z"/></svg>Diagnóstico térmico · 1:49</a></article><article hidden><small>Condensación · Clase gratis</small><h3>Especialízate en condensación.</h3><p>Compara las tecnologías y descubre qué cambia en el funcionamiento y la mantención.</p><a href="#clase-introduccion-a-la-condensacion" data-sample="11N_MAU4ax1mUszUmbuHnYf12MNKPgQ8R" data-free-go><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8q0-2 1.9-.9l14 8.2q1.5.9 0 1.8l-14 8.2q-1.9 1.1-1.9-.9z"/></svg>Introducción a la condensación · 3:46</a></article>
+</div></section>
 <section class="block shell" id="incluye">
 <div class="kicker">Qué incluye el pack</div>
 <h2>Dos cursos que se complementan</h2>
@@ -422,8 +445,11 @@ h1{font-size:clamp(34px,8.9vw,46px);margin:12px 0}
 <article><img src="assets/curso-condensacion.jpg" loading="lazy" alt="" width="720" height="720"><div><small>13 videos · 1 h 12 min</small><h3>Condensación</h3><p>Reconoce qué cambia en el equipo y en su mantención. Estudia ventilación, tratamiento del agua y primer encendido.</p>
 <button class="watch" data-vid="1fd2QtOA0ZPPH0u-xXU9XI2SdxNIKPL7X" type="button" aria-label="Ver bienvenida de Condensación">▶ Ver bienvenida</button></div></article>
 </div>
-<div class="value"><div><h3>Manuales para consultar</h3>Busca entre 59 PDF por marca o modelo cuando necesites revisar un equipo.</div><div><h3>Comunidad de técnicos</h3>Comparte casos y comenta tus dudas con otros técnicos por WhatsApp.</div><div><h3>Un certificado por curso</h3>Completa las lecciones en el aula y descarga cada certificado con su código de verificación.</div></div>
-<div class="bonus"><b>También recibes 3 guías prácticas</b><p>Arma tu bolso de herramientas, calcula cuánto cobrar con una plantilla de presupuesto y prepara mensajes para conseguir tus primeros clientes.</p><a href="#precio">Ver el pack completo →</a></div>
+<div class="included">
+ <div><div class="kicker">Incluidas en el pack</div><h3>Tres guías para trabajar en terreno.</h3></div>
+ <div class="guideList"><article><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M9 11v3m6-3v3"/></svg><h3>Bolso de herramientas</h3><p>Organiza tu equipo por etapas y revisa qué llevar a cada visita.</p></article><article><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h8M8 11h1m3 0h1m3 0h1M8 15h1m3 0h1m3 0h1M8 18h1m3 0h1m3 0h1"/></svg><h3>Presupuesto de servicio</h3><p>Calcula tus costos y prepara una cotización para el cliente.</p></article><article><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><h3>Primeros clientes</h3><p>Adapta mensajes de presentación y seguimiento para WhatsApp.</p></article></div>
+ <a href="#precio">Ver el pack completo →</a>
+</div>
 </section>
 <dialog id="welcome" aria-label="Video de bienvenida"><form method="dialog"><button type="submit">Cerrar ×</button></form><div></div></dialog>
 <script>
@@ -528,12 +554,12 @@ details[open]>.vdMore:after{content:'−'}
 <section id="por-dentro" aria-labelledby="vdTitle">
  <div class="vdWrap">
   <div class="vdHead">
-   <h2 id="vdTitle">Conoce el aula por dentro</h2>
+<div><div class="kicker">11 clases gratis · Sin registro</div>   <h2 id="vdTitle">Conoce el aula por dentro</h2></div>
    <div class="vdTabs" role="tablist" aria-label="Explora el aula">
     <button id="vdTab1" type="button" role="tab" aria-controls="vdClasses" aria-selected="true">Clases</button>
     <button id="vdTab2" type="button" role="tab" aria-controls="vdManuals" aria-selected="false" tabindex="-1">Manuales PDF</button>
     <button id="vdTab3" type="button" role="tab" aria-controls="vdGroup" aria-selected="false" tabindex="-1">Comunidad</button>
-    <button id="vdTab4" type="button" role="tab" aria-controls="vdDiploma" aria-selected="false" tabindex="-1">Certificado</button>
+    <button id="vdTab4" type="button" role="tab" aria-controls="vdDiploma" aria-selected="false" tabindex="-1">Certificados</button>
    </div>
   </div>
   <div id="vdClasses" role="tabpanel" aria-labelledby="vdTab1">
@@ -567,7 +593,7 @@ details[open]>.vdMore:after{content:'−'}
     <h3>¿Está el modelo que buscas?</h3>
     <p>Revisa el índice de los 59 documentos del pack. Encontrarás manuales de servicio, despieces y guías de errores para consultar desde el celular.</p>
     <label for="vdSearch">Buscar por marca, modelo o tema</label>
-    <input id="vdSearch" type="search" placeholder="Ej. Baxi, Luna 3, errores" autocomplete="off" aria-controls="vdList">
+    <input id="vdSearch" type="search" placeholder="Ej. Baxi, Luna 3, errores" autocomplete="off" aria-controls="vdList"><div class="quickBrands"><button type="button">Baxi</button><button type="button">Peisa</button><button type="button">Caldaia</button><button type="button">Ariston</button></div>
    </div>
    <div class="vdDocs">
     <output id="vdCount" for="vdSearch" aria-live="polite">59 documentos incluidos</output>
@@ -578,6 +604,7 @@ details[open]>.vdMore:after{content:'−'}
    <div>
     <h3>Consulta tus dudas con otros técnicos</h3>
     <p>En el grupo privado de WhatsApp puedes compartir un caso, preguntar por un modelo e intercambiar experiencias con otros alumnos.</p>
+<button id="seeGroup" type="button">Ver la comunidad por dentro ↗</button>
    </div>
    <div class="vdChat">
     <span>Ejemplo ilustrativo de una consulta</span>
@@ -591,6 +618,7 @@ details[open]>.vdMore:after{content:'−'}
     <p>Cuando completes todas las clases de un curso en el aula, podrás descargar tu certificado en PDF. Incluye tu nombre y un código que puedes compartir para verificarlo en línea.</p>
     <p>El certificado acredita que finalizaste el curso. No otorga una licencia SEC.</p>
     <a href="verificar/" target="_blank" rel="noopener">Ir al verificador de certificados <span aria-hidden="true">↗</span></a>
+<div class="quickCert"><button type="button" aria-pressed="true">Tradicional</button><button type="button" aria-pressed="false">Condensación</button></div>
    </div>
    <figure class="vdCert">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1414" role="img" aria-label="Ejemplo de certificado de finalización del curso de caldera tradicional">
@@ -642,11 +670,83 @@ details[open]>.vdMore:after{content:'−'}
 })();
 </script>
 <section class="shell block" id="planes">
-<div class="kicker">Temario completo</div>
-<h2>Qué aprenderás en cada módulo</h2>
-<p class="intro">Abre un módulo para ver las lecciones y su duración. Las clases de muestra se pueden ver sin registrarse.</p>
+<div class="catalogIntro">
+  <div>
+    <div class="kicker">Temario interactivo</div>
+    <h2>Explora las 86 clases</h2>
+    <p class="intro">Busca una falla, un componente o un modelo. Abre cada módulo para ver sus clases y la duración de cada una. Puedes probar 11 clases sin registrarte.</p>
+  </div>
+  <a class="showcase" href="#por-dentro" aria-label="Ver las clases de muestra de Aprende Caldera">
+    <div class="laptop"><img src="assets/aula-desk.jpg" alt="Aula de Aprende Caldera con una clase sobre componentes de una caldera mural" loading="lazy" width="1600" height="860"></div>
+    <div class="mobile"><img src="assets/aula-mob.jpg" alt="Vista de la clase en el celular" loading="lazy" width="780" height="1600"></div>
+    <div class="books"><img src="assets/curso-tradicional.jpg" alt="Caldera tradicional" loading="lazy"><img src="assets/curso-condensacion.jpg" alt="Caldera de condensación" loading="lazy"></div>
+    <div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>59 manuales PDF</div>
+  </a>
+</div>
+<div class="brands">
+  <h3>Elige una marca para ver sus clases</h3>
+  <div class="wordmarks" role="group" aria-label="Filtrar las clases por marca">
+    <button type="button" aria-pressed="false" data-brand="Baxi"><img alt="Baxi" src="assets/brand-assets/baxi.png" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-brand="Peisa">Peisa</button>
+    <button type="button" aria-pressed="false" data-brand="Immergas"><img alt="Immergas" src="assets/brand-assets/immergas.png" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-brand="Caldaia"><img alt="" src="assets/brand-assets/caldaia.png" loading="lazy">Caldaia</button>
+    <button type="button" aria-pressed="false" data-brand="BGH">BGH</button>
+    <button type="button" aria-pressed="false" data-brand="Demir-Döküm">Demir-Döküm</button>
+    <button type="button" aria-pressed="false" data-brand="Innovita">Innovita</button>
+  </div>
+</div>
+<div id="filters" role="group" aria-label="Filtrar el contenido del curso">
+  <button type="button" data-section="0" aria-pressed="true">Todo</button>
+  <button type="button" data-section="1" aria-pressed="false">Tradicional · 73</button>
+  <button type="button" data-section="2" aria-pressed="false">Condensación · 13</button>
+  <button type="button" data-section="3" aria-pressed="false">Manuales · 59</button>
+  <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="findLesson" aria-label="Buscar clases y manuales" placeholder="Buscar por tema o modelo"></label>
+</div>
+<div id="matchInfo" hidden><span role="status" aria-live="polite"></span><button type="button" id="clearFilter">Ver todo ×</button></div>
+
 <div class="tbG"><div class="tbA"><div class="tbH"><span class="tbI">01</span><div><b>Caldera mural tradicional</b><small>73 videos · 5 h 52 min</small></div></div><details class="tvM"><summary><span>Módulo 1 · Bases y mediciones <i class="tvG">con muestra</i></span><em>9 videos · 43 min</em></summary><ol class="tvL"><li class="fr"><span>Retorno de inversión y tipos de herramientas</span><a class="tvFree" href="#clase-retorno-de-inversion-y-tipos-de-herramientas" aria-label="Ver gratis · Retorno de inversión y tipos de herramientas" data-sample="1ruc1d7WAtW_5Tv1Pp3IIgBc_UMaOyzTw" data-free-go>▶ GRATIS</a></li><li class="fr"><span>Introducción a la caldera mural</span><a class="tvFree" href="#clase-introduccion-a-la-caldera-mural" aria-label="Ver gratis · Introducción a la caldera mural" data-sample="1eeh3u_G_z-MyMCtmEGH4MDyrzzPovmA7" data-free-go>▶ GRATIS</a></li><li class="fr"><span>Parte hidráulica de una caldera</span><a class="tvFree" href="#clase-parte-hidraulica-de-una-caldera" aria-label="Ver gratis · Parte hidráulica de una caldera" data-sample="1Mkohinr6I0e18bBDFePsX-hY4ccULKG2" data-free-go>▶ GRATIS</a></li><li class="fr"><span>Componentes generales de una caldera</span><a class="tvFree" href="#clase-componentes-generales-de-una-caldera" aria-label="Ver gratis · Componentes generales de una caldera" data-sample="1_4lz4lQiobWBkpLAVooEOT4UFK6Lv1Tp" data-free-go>▶ GRATIS</a></li><li><span>Componentes hidráulicos</span><em>7:21</em></li><li><span>Componentes eléctricos</span><em>10:37</em></li><li><span>Diferentes tipos de tester</span><em>1:08</em></li><li><span>Medición de resistencia</span><em>2:34</em></li><li><span>Uso de continuidad</span><em>1:07</em></li></ol></details><details class="tvM"><summary><span>Módulo 2 · Componentes y cómo cambiarlos</span><em>24 videos · 1 h 25 min</em></summary><ol class="tvL"><li><span>Componente: bomba recirculadora</span><em>7:56</em></li><li><span>Cómo cambiar bomba recirculadora</span><em>9:46</em></li><li><span>Componente: flujostato y Vitron</span><em>3:54</em></li><li><span>Cómo cambiar flujostato</span><em>4:43</em></li><li><span>Flujostato Peisa trabado: falla y solución</span><em>0:42</em></li><li><span>Cómo cambiar Vitron</span><em>2:17</em></li><li><span>Componente: transductor de presión</span><em>2:17</em></li><li><span>Cómo cambiar transductor de presión</span><em>2:04</em></li><li><span>Componente: forzador y presostato de humo</span><em>3:45</em></li><li><span>Cómo cambiar forzador y presostato de humo</span><em>5:08</em></li><li><span>Componente: intercambiadores</span><em>1:57</em></li><li><span>Componente: sensor NTC</span><em>2:02</em></li><li><span>Cómo cambiar sensor NTC</span><em>1:12</em></li><li><span>Cómo cambiar sensor sumergible</span><em>3:29</em></li><li><span>Componente: sensor de sobretemperatura (clixon)</span><em>2:09</em></li><li><span>Cómo cambiar sensor de sobretemperatura (clixon)</span><em>3:03</em></li><li><span>Componente: servomotor</span><em>2:06</em></li><li><span>Cómo cambiar servomotor y válvula de 3 vías</span><em>3:28</em></li><li><span>Componente: sonda y electrodos</span><em>2:07</em></li><li><span>Componente: válvula de gas</span><em>2:00</em></li><li><span>Componente: vaso de expansión</span><em>3:11</em></li><li><span>Componente: válvula de llenado</span><em>2:33</em></li><li><span>Componente: plaqueta electrónica</span><em>9:35</em></li><li><span>Cómo cambiar plaqueta electrónica</span><em>4:00</em></li></ol></details><details class="tvM"><summary><span>Módulo 3 · Lógica, mantención y fallas <i class="tvG">con muestra</i></span><em>6 videos · 41 min</em></summary><ol class="tvL"><li class="fr"><span>Lógica de funcionamiento</span><a class="tvFree" href="#clase-logica-de-funcionamiento" aria-label="Ver gratis · Lógica de funcionamiento" data-sample="1_RZRhh4cHvqn5bWh13bgh4bxyUYhvR1W" data-free-go>▶ GRATIS</a></li><li><span>Mantenimiento preventivo (parte 1)</span><em>10:54</em></li><li><span>Mantenimiento preventivo (parte 2)</span><em>10:05</em></li><li><span>Mantenimiento preventivo (parte 3)</span><em>6:02</em></li><li><span>Posibles fallas y resoluciones</span><em>4:14</em></li><li><span>Qué es y función del termostato</span><em>5:59</em></li></ol></details><details class="tvM"><summary><span>Módulo 4 · Circuito, regulación y diagnóstico <i class="tvG">con muestra</i></span><em>17 videos · 1 h 15 min</em></summary><ol class="tvL"><li><span>Ventilación</span><em>3:24</em></li><li><span>Llenado de circuito</span><em>2:23</em></li><li><span>Limpieza del circuito radiante</span><em>3:18</em></li><li><span>Armado de bomba clase 1</span><em>3:17</em></li><li><span>Armado de bomba parte 2</span><em>4:00</em></li><li class="fr"><span>Bomba profesional Superflush40</span><a class="tvFree" href="#clase-bomba-profesional-superflush40" aria-label="Ver gratis · Bomba profesional Superflush40" data-sample="1aZXEWQsb3nCk4wMFXLgQrg7LqysBBtE5" data-free-go>▶ GRATIS</a></li><li class="fr"><span>Superflush en acción</span><a class="tvFree" href="#clase-superflush-en-accion" aria-label="Ver gratis · Superflush en acción" data-sample="1IVx2KaqDVeRQ-dImvggChD1KrabdNybe" data-free-go>▶ GRATIS</a></li><li><span>Radiadores y armado</span><em>4:55</em></li><li><span>Regulación de válvula de gas</span><em>5:59</em></li><li><span>Seguridad</span><em>1:22</em></li><li><span>Comandos del display</span><em>2:31</em></li><li><span>Programación de una caldera</span><em>6:08</em></li><li><span>Cómo probar caldera sin banco</span><em>9:00</em></li><li><span>Tipos de juntas y flexibles</span><em>4:00</em></li><li class="fr"><span>Diagnóstico térmico con cámara (parte 1)</span><a class="tvFree" href="#clase-diagnostico-termico-con-camara-parte-1" aria-label="Ver gratis · Diagnóstico térmico con cámara (parte 1)" data-sample="1siY88wsptaiJ_FasZZ-yNjpwbHQFFV2X" data-free-go>▶ GRATIS</a></li><li><span>Diagnóstico térmico (parte 2)</span><em>2:44</em></li><li><span>Diagnóstico térmico y sellador de cañerías</span><em>4:40</em></li></ol></details><details class="tvM"><summary><span>Módulo 5 · Equipos por marca</span><em>12 videos · 1 h 00 min</em></summary><ol class="tvL"><li><span>Caldera Peisa Diva Duo Mini F</span><em>8:02</em></li><li><span>Caldera Peisa Primatec 24F</span><em>2:07</em></li><li><span>Caldera Immergas Maior Eolo</span><em>5:13</em></li><li><span>Caldera Immergas Eolo Star</span><em>4:40</em></li><li><span>Caldera Caldaia Aquaterm XA30F</span><em>5:54</em></li><li><span>Caldera Caldaia Top SA26F</span><em>2:59</em></li><li><span>Caldera Baxi Main</span><em>3:10</em></li><li><span>Caldera Baxi Main Four</span><em>5:50</em></li><li><span>Caldera Baxi Main 5</span><em>4:28</em></li><li><span>Caldera Demir-Döküm Nepto</span><em>4:41</em></li><li><span>Caldera BGH modelo BCF</span><em>4:26</em></li><li><span>Caldera Innovita línea Perla PRO</span><em>8:46</em></li></ol></details><details class="tvM"><summary><span>Módulo 6 · Mantención en terreno <i class="tvG">con muestra</i></span><em>5 videos · 48 min</em></summary><ol class="tvL"><li><span>Mantenimiento caldera parte 1</span><em>13:30</em></li><li><span>Mantenimiento caldera parte 2</span><em>22:13</em></li><li class="fr"><span>Entrevista con un técnico en terreno</span><a class="tvFree" href="#clase-entrevista-con-un-tecnico-en-terreno" aria-label="Ver gratis · Entrevista con un técnico en terreno" data-sample="1d7uMyzxvrZIKDwNOZdO0lzFk_AH112Es" data-free-go>▶ GRATIS</a></li><li><span>Prácticas intensivas</span><em>1:45</em></li><li><span>Cierre del curso</span><em>7:09</em></li></ol></details></div><div class="tbA"><div class="tbH"><span class="tbI">02</span><div><b>Caldera de condensación</b><small>13 videos · 1 h 12 min</small></div></div><details class="tvM"><summary><span>Módulo 1 · Fundamentos <i class="tvG">con muestra</i></span><em>3 videos · 14 min</em></summary><ol class="tvL"><li class="fr"><span>Introducción a la condensación</span><a class="tvFree" href="#clase-introduccion-a-la-condensacion" aria-label="Ver gratis · Introducción a la condensación" data-sample="11N_MAU4ax1mUszUmbuHnYf12MNKPgQ8R" data-free-go>▶ GRATIS</a></li><li><span>Lógica de funcionamiento</span><em>5:08</em></li><li class="fr"><span>Diferencias de los componentes</span><a class="tvFree" href="#clase-diferencias-de-los-componentes" aria-label="Ver gratis · Diferencias de los componentes" data-sample="1FRJED193qBseIoZ4CXkFG_WfGDQVk7hi" data-free-go>▶ GRATIS</a></li></ol></details><details class="tvM"><summary><span>Módulo 2 · Agua, mantención y medición</span><em>5 videos · 28 min</em></summary><ol class="tvL"><li><span>Tratamiento de agua</span><em>3:40</em></li><li><span>Mantenimiento preventivo (parte 1)</span><em>11:26</em></li><li><span>Mantenimiento preventivo (parte 2)</span><em>6:54</em></li><li><span>Ventilación de una caldera</span><em>3:49</em></li><li><span>Prueba y medición de componente</span><em>2:12</em></li></ol></details><details class="tvM"><summary><span>Módulo 3 · Seguridad, instalación y oficio</span><em>5 videos · 30 min</em></summary><ol class="tvL"><li><span>Seguridad para trabajar</span><em>4:07</em></li><li><span>Primer encendido</span><em>2:21</em></li><li><span>Instalación de caldera de condensación</span><em>18:30</em></li><li><span>Cómo cobrar tus servicios</span><em>3:26</em></li><li><span>Cierre del curso de condensación</span><em>1:52</em></li></ol></details></div><div class="tbA"><div class="tbH"><span class="tbI">PDF</span><div><b>Manuales y PDF</b><small>59 documentos</small></div></div><details class="tvM"><summary><span>Baxi</span><em>14</em></summary><ol class="tvL"><li><span>📄 Despiece general</span></li><li><span>📄 Duo-Tec Compact (condensación)</span></li><li><span>📄 Eco 3 Compact</span></li><li><span>📄 Eco 3 Compact: despiece</span></li><li><span>📄 Eco 4S</span></li><li><span>📄 Econova 2021</span></li><li><span>📄 Errores frecuentes</span></li><li><span>📄 Luna 3</span></li><li><span>📄 Luna 3 (manual 2)</span></li><li><span>📄 Luna 3 Comfort</span></li><li><span>📄 Main 2</span></li><li><span>📄 Main 5</span></li><li><span>📄 Main Four 24/24F con anexo TSA</span></li><li><span>📄 Triangular TSA-BJ-24-i</span></li></ol></details><details class="tvM"><summary><span>Ariston</span><em>11</em></summary><ol class="tvL"><li><span>📄 Altea One y Genus One</span></li><li><span>📄 BS 24 CF / FF</span></li><li><span>📄 BS II 24F</span></li><li><span>📄 Cares Premium (condensación)</span></li><li><span>📄 Clas CF: manual</span></li><li><span>📄 Clas Evo</span></li><li><span>📄 Clas System: manual del usuario</span></li><li><span>📄 Clas X</span></li><li><span>📄 Egis CF: manual</span></li><li><span>📄 Genus Premium HP 45 a 100</span></li><li><span>📄 Manual técnico de servicio</span></li></ol></details><details class="tvM"><summary><span>Caldaia</span><em>11</em></summary><ol class="tvL"><li><span>📄 Climatizador de piscina</span></li><li><span>📄 Manual digital</span></li><li><span>📄 Plaqueta Genius: X30F, XA30 y climatizadores</span></li><li><span>📄 Plaquetas con display rojo: programación</span></li><li><span>📄 Serie SA26: calderas murales</span></li><li><span>📄 Serie digital: manual</span></li><li><span>📄 TOP SA26 digital</span></li><li><span>📄 TOP SA26: manual</span></li><li><span>📄 TOP SA26F: programación nuevo display</span></li><li><span>📄 TOP X30F V3V gas licuado: programación y regulación</span></li><li><span>📄 XA30: programación y errores</span></li></ol></details><details class="tvM"><summary><span>Peisa</span><em>8</em></summary><ol class="tvL"><li><span>📄 Climatizador Caldaia CP30/40/70</span></li><li><span>📄 Climatizador TX40</span></li><li><span>📄 Climatizador de piscina T80</span></li><li><span>📄 Climatizador mural Caldaia CX30/40</span></li><li><span>📄 Manual técnico 15</span></li><li><span>📄 Manual técnico Peisa</span></li><li><span>📄 Única</span></li><li><span>📄 Única (versión 3)</span></li></ol></details><details class="tvM"><summary><span>Immergas</span><em>4</em></summary><ol class="tvL"><li><span>📄 Eolo Star</span></li><li><span>📄 Maior Eolo</span></li><li><span>📄 Mythos Eolo</span></li><li><span>📄 Nike Star</span></li></ol></details><details class="tvM"><summary><span>Roca</span><em>2</em></summary><ol class="tvL"><li><span>📄 Curso Nora y Sara</span></li><li><span>📄 Roca 24/24F</span></li></ol></details><details class="tvM"><summary><span>BGH / Ferroli</span><em>2</em></summary><ol class="tvL"><li><span>📄 BCV24DFA</span></li><li><span>📄 Kit de herramientas</span></li></ol></details><details class="tvM"><summary><span>Termostatos y material general</span><em>7</em></summary><ol class="tvL"><li><span>📄 Bomba de calor para piscina</span></li><li><span>📄 Esquema de conexión de relé</span></li><li><span>📄 Euterma Minibox 24/30</span></li><li><span>📄 Manual complementario</span></li><li><span>📄 Manual didáctico de lógica de funcionamiento</span></li><li><span>📄 Manual técnico de caldera mural</span></li><li><span>📄 Termostato inalámbrico Peisa</span></li></ol></details></div></div>
 </section>
+<section id="caso" class="dark" aria-labelledby="errTitulo">
+  <div class="shell errGrid">
+    <div class="errIntro">
+      <div class="kicker">Caso simulado · Diagnóstico</div>
+      <h2 id="errTitulo">La pantalla dice <em>«Err».</em><br>¿Por dónde empiezas?</h2>
+      <button type="button" id="errVer" aria-haspopup="dialog" aria-controls="errVideo">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3q0-1.6 1.5-.8l12 7q1.5.8 0 1.6l-12 7Q4 18.6 4 17Z"/></svg>
+        Ver la animación del caso
+      </button>
+    </div>
+    <div class="errEquipo">
+      <div class="errPlano" role="group" aria-label="Explora el interior de la caldera">
+        <img src="assets/interior-caldera.jpg" width="1254" height="1254" alt="Interior de una caldera de condensación ilustrada" loading="lazy" decoding="async">
+        <button type="button" class="errPunto" aria-label="Intercambiador" aria-pressed="false" aria-controls="errParte" title="Intercambiador">+</button>
+        <button type="button" class="errPunto" aria-label="Ventilador" aria-pressed="false" aria-controls="errParte" title="Ventilador">+</button>
+        <button type="button" class="errPunto" aria-label="Panel de control" aria-pressed="true" aria-controls="errParte" title="Panel de control">Err</button>
+      </div>
+      <div id="errParte" aria-live="polite" aria-atomic="true">
+        <b>Panel de control</b>
+        <span>Toca los puntos de la caldera para conocer cada componente.</span>
+      </div>
+    </div>
+    <div class="errPregunta">
+      <p id="errPreguntaTexto">Un cliente te cuenta que su caldera dejó de funcionar. ¿Qué dato le pedirías primero?</p>
+      <div class="errOpciones" role="group" aria-labelledby="errPreguntaTexto">
+        <button type="button" aria-pressed="false" aria-controls="errResultado"><b>A</b>Los años de uso del equipo</button>
+        <button type="button" aria-pressed="false" aria-controls="errResultado"><b>B</b>La marca, el modelo y el código completo</button>
+        <button type="button" aria-pressed="false" aria-controls="errResultado"><b>C</b>La fecha de la última mantención</button>
+      </div>
+      <div id="errResultado" hidden>
+        <p role="status"></p>
+        <a href="#clase-diagnostico-termico-con-camara-parte-1" data-sample="1siY88wsptaiJ_FasZZ-yNjpwbHQFFV2X" data-free-go>Ver clase gratis de diagnóstico térmico · 1:49 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <dialog id="errVideo" aria-label="Animación del caso Err">
+    <form method="dialog"><button type="submit" autofocus>Cerrar ×</button></form>
+    <video controls playsinline preload="none" aria-label="Del aviso Err al diagnóstico de la caldera" src="assets/caso-err.mp4"></video>
+  </dialog>
+</section>
+
 <section id="resenas" class="dark"><div class="shell block">
 <div class="people">
 <div><div class="kicker">Detrás de Aprende Caldera</div>
@@ -656,7 +756,7 @@ details[open]>.vdMore:after{content:'−'}
 <a class="talk" href="https://wa.me/56993992990?text=Hola%20Sebasti%C3%A1n%2C%20quiero%20saber%20con%20qu%C3%A9%20curso%20de%20calderas%20me%20conviene%20empezar." target="_blank" rel="noopener">Pregúntame por WhatsApp ↗</a>
 <div id="lpCount" hidden></div></div>
 <div id="rvMain" hidden>
-<div class="kicker">Alumnos de Aprende Caldera</div><div id="rvGrid" class="rvGrid"></div><p class="brandnote">¿Buscas Rinnai, Anwo o Navien? Los principios generales te pueden servir, pero el temario no incluye clases específicas de esas marcas. <a href="#marcas">Ver marcas incluidas →</a></p>
+<div class="kicker">Alumnos de Aprende Caldera</div><div id="rvGrid" class="rvGrid"></div><p class="brandnote">¿Buscas Rinnai, Anwo o Navien? Los principios generales te pueden servir, pero el temario no incluye clases específicas de esas marcas. <a href="#planes">Ver marcas incluidas →</a></p>
 </div></div>
 <details id="rvOther" hidden><summary id="rvLabel">Reseñas de Aprende Calefón</summary>
 <p>Estas opiniones corresponden al curso de calefones, que se vende por separado.</p><div class="rvGrid" id="rvSecondary"></div></details>
@@ -688,13 +788,13 @@ try{
 <section class="block shell calc" id="calculadora">
 <div><div class="kicker">Calculadora para técnicos</div>
 <h2>¿Cuántos servicios cubrirían el valor del pack?</h2>
-<p class="intro">Prueba con tu tarifa y descuenta traslado, insumos y otros gastos por trabajo.</p>
-<div class="controls"><label>Cobro por servicio ($)<input id="charge" type="number" min="0" max="99999999" inputmode="numeric" value="60000"></label><label>Costos por servicio ($)<input id="cost" type="number" min="0" max="99999999" inputmode="numeric" value="0"></label></div>
+<p class="intro">Cambia los montos del ejemplo por tu tarifa y tus gastos de traslado, insumos y repuestos.</p>
+<div class="controls"><label>Cobro por servicio ($)<input id="charge" type="number" min="0" max="99999999" inputmode="numeric" value="60000"></label><label>Costos por servicio ($)<input id="cost" type="number" min="0" max="99999999" inputmode="numeric" value="15000"></label></div>
 <fieldset><legend>Servicios al mes</legend><div id="jobs">
 <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">3</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">10</button></div></fieldset></div>
 <div class="result" aria-live="polite" aria-atomic="true">
 <p>Ingreso mensual bruto</p><strong id="gross">$180.000</strong>
-<p>Después de los costos indicados</p><strong id="net">$180.000</strong>
+<p>Después de los costos indicados</p><strong id="net">$135.000</strong>
 <b id="recover"></b>
 <small>Ejemplo en pesos chilenos, antes de impuestos. Tus tarifas, costos y cantidad de trabajos pueden variar. El curso no garantiza ingresos.</small>
 </div></section>
@@ -724,8 +824,8 @@ charge.oninput=cost.oninput=update;update();
 <b>Por $5.000 más que Tradicional, sumas Condensación.</b>
 </div>
 <div class="pay"><strong class="amount">$39.990</strong>
-<p>Por separado $59.980 · <b>Ahorras $19.990</b></p>
-<a class="btn primary" href="comprar/?curso=caldera">Comprar ambos con Mercado Pago</a>
+<p>Por separado <s>$59.980</s> · <b>Ahorras $19.990</b></p>
+<a class="btn primary" href="comprar/?curso=caldera">Comprar ambos con Mercado Pago</a><p class="accessHint">Acceso al aula con cuenta. Para recibir el material por Drive sin registrarte, elige transferencia.</p>
 <a class="wireLink" data-plan="caldera" href="https://wa.me/56993992990?text=Hola%2C%20Sebasti%C3%A1n.%20Quiero%20comprar%20ambos%20cursos%20de%20Aprende%20Caldera%20(Tradicional%20y%20Condensaci%C3%B3n)%20por%20%2439.990%20CLP.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%20y%20las%20opciones%20de%20acceso%20al%20aula%20o%20por%20Google%20Drive%3F" target="_blank" rel="noopener noreferrer">Transferir por WhatsApp</a></div></article>
 <div class="duo">
 <article class="option"><small>Desde cero · 73 clases</small><h3>Solo Tradicional</h3><p>Incluye los manuales, la comunidad y el certificado del curso.</p>
@@ -734,7 +834,7 @@ charge.oninput=cost.oninput=update;update();
 <strong class="amount">$24.990</strong><a class="btn secondary" href="comprar/?curso=cald_cond">Comprar Condensación</a><a class="wireLink" data-plan="cald_cond" href="https://wa.me/56993992990?text=Hola%2C%20Sebasti%C3%A1n.%20Quiero%20comprar%20el%20curso%20de%20Caldera%20de%20Condensaci%C3%B3n%20por%20%2424.990%20CLP.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20para%20transferir%20y%20las%20opciones%20de%20acceso%20al%20aula%20o%20por%20Google%20Drive%3F" target="_blank" rel="noopener noreferrer">Transferir por WhatsApp</a></article>
 </div>
 <details class="extra"><summary>¿Quieres incluir Aprende Calefón? <b>$64.990 en total</b></summary>
-<p>Recibe el pack completo de calderas y las 144 clases de Aprende Calefón. Ahorras $4.990 frente a los $69.980 que cuestan por separado.</p>
+<p>Recibe el pack completo de calderas y las 165 clases de Aprende Calefón (21 animadas y 144 videos técnicos). Ahorras $4.990 frente a los $69.980 que cuestan por separado.</p>
 <a class="btn secondary" href="comprar/?curso=pack">Comprar Caldera + Calefón</a></details>
 <div class="value ways">
 <div><h3>Pago único y garantía</h3>Tu acceso es permanente. Si el curso no te sirve, pide la devolución de tu dinero dentro de los primeros 7 días.</div>
@@ -762,7 +862,7 @@ charge.oninput=cost.oninput=update;update();
 <section id="temario" role="dialog" aria-modal="true" aria-label="Clases gratis de Aprende Caldera">
   <div class="wrap">
     <h2>Clase de muestra</h2>
-    <div class="av-pv" id="avPv"><button type="button" data-pv="free" class="on">▶ Clase gratis</button><button type="button" data-pv="comm" title="La comunidad por dentro">Comunidad</button></div>
+    <div class="av-pv" id="avPv"><button type="button" data-pv="free" class="on">▶ Clase gratis</button><button type="button" data-pv="comm" title="La comunidad por dentro">Comunidad</button><button type="button" data-pv="drive">Ver Drive</button></div>
     <label class="sampleLabel" for="samplePicker">Elige una de las 11 clases gratis</label>
     <select id="samplePicker"><option value="" disabled>Selecciona una clase gratis</option></select>
     <div class="av">
@@ -836,7 +936,7 @@ function list(){ const S=SECS[cur.s], nq=norm(q);
 }
 function player(){ const S=SECS[cur.s], m=S.mods[cur.m], l=m.l[cur.l];
   $('avPlayer').className='av-player'+(S.doc&&can(l.id)?' doc':'');
-  if(can(l.id)){ const S0=SECS[cur.s]; $('avPlayer').innerHTML=`<button type="button" class="av-cover" style="${l.id===FREE?'background-image:linear-gradient(#0006,#000a),url(assets/cover-logica.jpg)':''}"><span class="pl">▶</span><b>${esc(l.t)}</b><small>${S0.doc?'Abrir documento':(l.d?fd(l.d)+' min · ':'')+(S0.doc?'':'Reproducir')}</small></button>`; $('avPlayer').querySelector('.av-cover').onclick=()=>{ $('avPlayer').innerHTML=`<iframe src="https://drive.google.com/file/d/${l.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.t)}"></iframe>`; }; }
+  if(can(l.id)){ const S0=SECS[cur.s]; $('avPlayer').innerHTML=`<button type="button" class="av-cover" style="${l.id===FREE?'background-image:linear-gradient(#0006,#000a),url(assets/cover-logica.jpg)':''}"><span class="pl">▶</span><b>${esc(l.t)}</b><small>${S0.doc?'Abrir documento':(l.d?fd(l.d)+' min · ':'')+(S0.doc?'':'Reproducir')}</small></button>`; $('avPlayer').querySelector('.av-cover').onclick=()=>{ if(FREES.includes(l.id))window.cdEvent?.('ClickReproducirMuestra',{content_name:l.t}); $('avPlayer').innerHTML=`<iframe src="https://drive.google.com/file/d/${l.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.t)}"></iframe>`; }; }
   else $('avPlayer').innerHTML=`<div class="av-lock"><div><div class="ic">🔒</div><h4>Lección para alumnos</h4><p>${user?(profile?.cldT||profile?.cldC?'Abre tu aula para consultar los cursos que tienes activos.':'Tu cuenta aún no está activa. Completa tu compra y la activamos.'):'Compra el acceso o ingresa con tu cuenta para verla.'}</p>
     <div class="row"><a class="av-mini pri" href="#precio">Comprar $39.990</a>${user?`<a class="av-mini" href="${MP_LINK}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:'<a class="av-mini" href="cuenta/?next=/%23temario">Ya compré: ingresar</a>'}</div></div></div>`;
   $('avMeta').textContent=S.doc?`Manuales · ${m.n}`:`${S.name} · ${m.n} · Lección ${cur.l+1}${l.d?' · '+fd(l.d)+' min':''}`;
@@ -917,9 +1017,11 @@ D.courses.forEach((course,s)=>{
   }));
   if(group.children.length)picker.append(group);
 });
+const sampleViews=new Set();
 function chooseSample(id){
   const chosen=sampleMap.get(id);
   if(!chosen)return;
+  if(!sampleViews.has(id)){sampleViews.add(id);window.cdEvent?.('MuestraAbierta',{content_name:SECS[chosen.s].mods[chosen.m].l[chosen.l].t})}
   cur={...chosen};
   q=''; $('q').value=''; pvOn('free'); render(true);
   const listEl=$('avList'), row=listEl.querySelector('.cur');
@@ -933,7 +1035,7 @@ function openSample(a){
   if(!sampleMap.has(id))return;
   if(!modal.classList.contains('amOpen'))opener=a||document.activeElement;
   modal.classList.add('amOpen'); document.body.classList.add('amLock');
-  chooseSample(id);
+  if(a?.dataset.community){document.querySelector('[data-pv=comm]').click()}else{chooseSample(id)}
   modal.scrollTop=0;
   picker.focus({preventScroll:true});
 }
@@ -955,6 +1057,7 @@ document.addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
+const visitGroup=$('seeGroup');visitGroup.dataset.community='1';visitGroup.onclick=()=>openSample(visitGroup);
 const sampleLinks=[...document.querySelectorAll('[data-free-go]')];
 sampleLinks.forEach(a=>a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -962,7 +1065,7 @@ sampleLinks.forEach(a=>a.addEventListener('click',e=>{
 }));
 function openFragment(){
   if(location.hash==='#temario'){openSample();return;}
-  const target=sampleLinks.find(a=>a.dataset.sample&&a.hash===location.hash);
+  const targets=sampleLinks.filter(a=>a.dataset.sample&&a.hash===location.hash);const target=targets.find(a=>a.getClientRects().length)||targets[0];
   if(target)openSample(target);
   else if(modal.classList.contains('amOpen'))closeSample();
 }
@@ -1003,9 +1106,8 @@ if(onAuthStateChanged) onAuthStateChanged(auth, async u=>{
 <script>
 // Eventos del pixel
 window.trk?.("ViewContent",{content_name:"Aprende Caldera",content_ids:["caldera"],content_type:"product",value:39990,currency:"CLP"});
-document.addEventListener("click",function(e){var a=e.target.closest("a,button"); if(!a) return;
-  if(a.matches("[data-free-go],.hv-cover,.av-cover")) window.trk?.("Lead",{content_name:"Clase gratis"});
-  else if((a.getAttribute("href")||"").indexOf("wa.me")>-1) window.trk?.("Contact");});
+window.cdEvent=(name,info={})=>{try{window.fbq?.('trackCustom',name,info)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(a)window.cdEvent('ClickWhatsApp',{content_name:a.dataset.plan||'Consulta Caldera'})});
 </script>
 <!-- LP-SOCIAL -->
 <div id="lpToast" role="status" aria-live="polite"><span class="ic">✓</span><div id="lpTT"></div><button type="button" aria-label="Cerrar avisos de compra" id="lpX">×</button></div>
@@ -1054,7 +1156,7 @@ try{
   const inView=node=>{const r=node.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight;};
   const avoid=()=>document.hidden||document.body.classList.contains('amLock')||
     !!document.querySelector('dialog[open]')||
-    [...document.querySelectorAll('#precio, .stage, .final, #por-dentro, #calculadora, #planes details[open], iframe, video')].some(inView)||
+    [...document.querySelectorAll('#precio, .stage, .final, #caso, #por-dentro, #calculadora, #planes details[open], iframe, video')].some(inView)||
     (innerWidth>760&&[...document.querySelectorAll('#comprar,.wireTop')].some(node=>{const r=node.getBoundingClientRect();return r.top<innerHeight&&r.bottom>innerHeight-125;}));
   const maybeHide=()=>{if(T.classList.contains('on')&&avoid())hide();};
   function show(){
