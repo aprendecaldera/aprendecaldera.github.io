@@ -109,7 +109,7 @@ input:focus{outline:2px solid #ffc2b8;border-color:var(--brand)}
   const panel=document.getElementById('payPanel'),wire=document.getElementById('wirePay');
   document.getElementById('payName').textContent=item.name+' · '+item.price;
   wire.href=item.href;
-  wire.onclick=()=>{if(typeof trk==='function')trk('Contact',{content_name:item.name});};
+  wire.onclick=()=>{try{window.fbq?.('trackCustom','ClickWhatsApp',{content_name:item.name})}catch(e){}};
   panel.hidden=false;
   panel.closest('.box').classList.add('buying');
 })();
